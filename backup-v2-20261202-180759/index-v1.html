@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản đồ số cảnh báo ngập lụt &amp; sạt lở đất | Anh Sơn, Nghệ An</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #eef3fa;
+      --card: #ffffff;
+      --text: #14243b;
+      --muted: #6d7f97;
+      --border: #dbe4f0;
+      --primary: #1e63d8;
+      --primary-soft: #e8f0ff;
+      --safe: #2e9e57;
+      --warn: #f2a93b;
+      --danger: #e0443e;
+      --pending: #8795a7;
+      --blue: #1e88e5;
+      --shadow: 0 10px 30px rgba(20, 50, 100, .08);
+      --shadow-sm: 0 4px 14px rgba(20, 50, 100, .07);
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0b1524;
+      --card: #142339;
+      --text: #e9f1fb;
+      --muted: #97a9c0;
+      --border: #283b55;
+      --primary: #5b95ff;
+      --primary-soft: #1b3151;
+      --safe: #43c778;
+      --warn: #ffbe55;
+      --danger: #ff6b65;
+      --pending: #9aa9bb;
+      --blue: #4aa8ff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .28);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, .22);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .25s ease, color .25s ease;
+    }
+
+    /* ---------- Header ---------- */
+    .app-header {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 20px 12px;
+      color: #fff;
+      background: linear-gradient(120deg, #0b3d91 0%, #1565c0 55%, #1e88e5 100%);
+    }
+    .app-header::before {
+      content: "";
+      position: absolute;
+      width: 320px; height: 320px;
+      right: -90px; top: -200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.09);
+    }
+    .app-header::after {
+      content: "";
+      position: absolute;
+      width: 200px; height: 200px;
+      right: 80px; bottom: -160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+    }
+    .topbar, .statusbar { position: relative; z-index: 1; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 13px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .brand h1 { margin: 0; font-size: 1.12rem; letter-spacing: .2px; }
+    .brand p { margin: 3px 0 0; font-size: .78rem; opacity: .85; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    #clock { font-variant-numeric: tabular-nums; font-size: .85rem; opacity: .95; white-space: nowrap; }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.25); transform: translateY(-1px); }
+
+    .statusbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.2);
+      font-size: .79rem;
+      backdrop-filter: blur(6px);
+    }
+    #riskBadge { font-weight: 800; background: var(--safe); border-color: transparent; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #7df5a2; box-shadow: 0 0 0 0 rgba(125,245,162,.7); animation: pulse-dot 1.8s infinite; }
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(125,245,162,.65); }
+      70% { box-shadow: 0 0 0 7px rgba(125,245,162,0); }
+      100% { box-shadow: 0 0 0 0 rgba(125,245,162,0); }
+    }
+
+    /* ---------- Layout ---------- */
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 14px;
+      padding: 14px;
+      height: calc(100vh - 158px);
+      min-height: 640px;
+    }
+    .left-column { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    /* ---------- Dashboard ---------- */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr .85fr 1fr;
+      gap: 12px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      min-height: 118px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--primary);
+      opacity: .75;
+    }
+    .stat-label { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; font-weight: 700; }
+    .stat-value { font-size: 1.55rem; font-weight: 800; line-height: 1.2; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-value small { font-size: .72rem; font-weight: 600; color: var(--muted); margin-left: 3px; }
+    .stat-sub { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+    .rain-chart { display: flex; align-items: flex-end; gap: 2px; height: 38px; margin-top: 8px; }
+    .rain-chart i { flex: 1; min-width: 2px; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, #4aa8ff, #1e63d8); opacity: .85; transition: height .4s ease; }
+
+    .gauge-row { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+    .gauge {
+      --p: 0; --c: var(--safe);
+      width: 84px; height: 84px; flex: 0 0 84px;
+      border-radius: 50%;
+      background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--border) 0);
+      display: grid; place-items: center;
+      position: relative;
+      transition: background .35s ease;
+    }
+    .gauge::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--card); }
+    .gauge span { position: relative; z-index: 1; font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .gauge-meta { font-size: .76rem; line-height: 1.55; }
+    .gauge-meta b { display: block; font-size: .85rem; }
+    .gauge-meta em { font-style: normal; color: var(--muted); }
+
+    /* ---------- Map ---------- */
+    #map { flex: 1; width: 100%; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border); z-index: 1; min-height: 320px; }
+    .leaflet-container { font-family: inherit; }
+    .leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: var(--shadow); }
+    .leaflet-popup-content { font-size: .82rem; line-height: 1.55; }
+    .pin {
+      --c: var(--primary);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--c);
+      color: #fff;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: .82rem;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      position: relative;
+    }
+    .pin.danger::after {
+      content: ""; position: absolute; inset: -5px;
+      border-radius: 50%;
+      border: 2px solid var(--c);
+      animation: ping 1.8s ease-out infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(.8); opacity: .8; }
+      80%, 100% { transform: scale(1.6); opacity: 0; }
+    }
+    .map-badge {
+      position: absolute; z-index: 500; left: 12px; top: 12px;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px;
+      font-size: .76rem; box-shadow: var(--shadow-sm);
+    }
+
+    /* ---------- Sidebar ---------- */
+    aside {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      display: flex; align-items: center; gap: 7px;
+      font-size: .9rem; font-weight: 800; margin: 0 0 4px;
+    }
+    .section-sub { font-size: .75rem; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+    .divider { height: 1px; background: var(--border); margin: 18px 0; }
+    label { display: block; font-size: .78rem; margin: 10px 0 5px; font-weight: 700; }
+    input, select, textarea, button {
+      font: inherit;
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s, transform .12s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    button { cursor: pointer; font-weight: 700; }
+    button:active { transform: translateY(1px); }
+    .btn-primary { background: linear-gradient(135deg, #1e63d8, #1976d2); color: #fff; border-color: transparent; margin-top: 12px; box-shadow: 0 6px 16px rgba(30,99,216,.25); }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-gps { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .btn-admin { background: #f6efff; color: #7b1fa2; border-color: transparent; }
+    body[data-theme="dark"] .btn-admin { background: #2a1b3d; color: #d7aaff; }
+    .btn-mini { width: auto; padding: 4px 9px; font-size: .74rem; margin: 3px 5px 0 0; border-radius: 7px; }
+    .btn-approve { background: #e8f7ee; color: #217a45; border-color: transparent; }
+    .btn-delete { background: #fdeceb; color: #c33b35; border-color: transparent; }
+    body[data-theme="dark"] .btn-approve { background: #1c3a2b; color: #6ee7a0; }
+    body[data-theme="dark"] .btn-delete { background: #40242a; color: #ff9b95; }
+
+    .coords {
+      font-size: .78rem; font-variant-numeric: tabular-nums;
+      background: var(--primary-soft); color: var(--primary);
+      padding: 9px 10px; border-radius: 10px; margin-top: 9px;
+      border: 1px dashed currentColor;
+    }
+    .hint { font-size: .74rem; color: var(--muted); margin: 7px 0 0; line-height: 1.5; }
+
+    .filter-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .filter-row button {
+      flex: 1; padding: 6px 4px; font-size: .72rem;
+      background: transparent; color: var(--muted); border-color: var(--border);
+      border-radius: 8px;
+    }
+    .filter-row button.active { background: var(--primary); color: #fff; border-color: transparent; }
+
+    .report {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pending);
+      background: color-mix(in srgb, var(--card) 92%, var(--bg));
+      padding: 9px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: .8rem;
+      cursor: pointer;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .report:hover { transform: translateX(2px); box-shadow: var(--shadow-sm); }
+    .report.verified { border-left-color: var(--safe); }
+    .report.danger { border-left-color: var(--danger); }
+    .report-head { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+    .status { font-weight: 800; font-size: .72rem; }
+    .status.pending { color: var(--pending); }
+    .status.verified { color: var(--safe); }
+    .report small { color: var(--muted); display: block; margin-top: 5px; line-height: 1.45; }
+    .report-actions { margin-top: 4px; }
+
+    .admin-box {
+      margin-top: 8px;
+      border: 1px dashed #ce93d8;
+      background: color-mix(in srgb, var(--card) 94%, #ce93d8);
+      padding: 10px;
+      border-radius: 10px;
+    }
+    body[data-theme="dark"] .admin-box { border-color: #7b1fa2; }
+
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: .75rem; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+    .sample-note {
+      background: color-mix(in srgb, var(--warn) 14%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+      color: var(--text);
+      padding: 9px 10px; border-radius: 10px; font-size: .75rem; line-height: 1.5;
+    }
+
+    /* ---------- Toast ---------- */
+    #toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 2000;
+      display: flex; flex-direction: column; gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      background: var(--text); color: var(--card);
+      padding: 10px 14px; border-radius: 10px;
+      font-size: .82rem; box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(10px);
+      animation: toast-in .25s forwards;
+      max-width: 320px;
+    }
+    .toast-item.ok { background: var(--safe); color: #fff; }
+    .toast-item.err { background: var(--danger); color: #fff; }
+    .toast-item.out { animation: toast-out .25s forwards; }
+    @keyframes toast-in { to { opacity: 1; transform: translateY(0); } }
+    @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+
+    @media (max-width: 1100px) {
+      .dashboard { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; height: auto; min-height: 0; }
+      #map { height: 52vh; min-height: 320px; flex: none; }
+      aside { max-height: none; }
+      .brand p { display: none; }
+    }
+    @media (max-width: 520px) {
+      .dashboard { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat { min-height: 104px; padding: 10px; }
+      .gauge { width: 70px; height: 70px; flex-basis: 70px; }
+      #clock { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🌧️</div>
+        <div>
+          <h1>Bản đồ số cảnh báo ngập lụt &amp; sạt lở đất</h1>
+          <p>Anh Sơn, Nghệ An · Dự án KHKT lớp 10 · OpenStreetMap + Open-Meteo</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="clock">--:--:--</span>
+        <button type="button" id="themeBtn" class="icon-btn" title="Đổi chủ đề">🌙</button>
+      </div>
+    </div>
+    <div class="statusbar">
+      <span class="chip"><span class="live-dot"></span> TRỰC TIẾP</span>
+      <span class="chip" id="weatherText">Đang tải dự báo mưa 24h...</span>
+      <span class="chip" id="riskBadge">R = ...</span>
+      <span class="chip" id="storageMode">Chế độ lưu: ...</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="left-column">
+      <section class="dashboard">
+        <div class="stat">
+          <div class="stat-label">🌧️ Mưa 24 giờ tới</div>
+          <div class="stat-value"><span id="statRain">0.0</span><small>mm</small></div>
+          <div class="stat-sub" id="rainDesc">Đang tải dữ liệu...</div>
+          <div id="rainChart" class="rain-chart"></div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">📊 Chỉ số rủi ro R</div>
+          <div class="gauge-row">
+            <div id="gauge" class="gauge"><span id="gaugeValue">0.0</span></div>
+            <div class="gauge-meta">
+              <b id="gaugeLabel">An toàn</b>
+              <em>0.4 W<sub>mưa</sub> + 0.35 W<sub>địa hình</sub></em><br>
+              <em>+ 0.25 W<sub>cộng đồng</sub></em>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">📍 Điểm khảo sát</div>
+          <div class="stat-value" id="statSites">0</div>
+          <div class="stat-sub" id="statShelter">0 điểm sơ tán an toàn</div>
+          <div class="stat-sub" id="statRiskSites">0 điểm nguy cơ</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">📨 Báo cáo cộng đồng</div>
+          <div class="stat-value" id="statReports">0</div>
+          <div class="stat-sub"><span id="statPending">0</span> chờ xác thực</div>
+          <div class="stat-sub"><span id="statVerified">0</span> đã xác thực</div>
+        </div>
+      </section>
+
+      <div style="position:relative; flex:1; min-height:0;">
+        <div id="map"></div>
+        <div class="map-badge">🗺️ Nhấn vào bản đồ để chọn tọa độ báo cáo</div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="section-title">📍 Gửi báo cáo hiện trường</div>
+      <p class="section-sub">Bấm “Lấy vị trí GPS hiện tại” hoặc nhấn trực tiếp vào bản đồ để chọn tọa độ.</p>
+
+      <button type="button" id="gpsBtn" class="btn-gps">📡 Lấy vị trí GPS hiện tại</button>
+      <div id="coords" class="coords">Chưa có tọa độ. Mặc định: 18.9325, 105.0764</div>
+
+      <label for="incident">Loại sự cố</label>
+      <select id="incident">
+        <option value="ngap">Ngập lụt đường/cầu tràn</option>
+        <option value="satlo">Sạt lở taluy/đê</option>
+        <option value="nuoc">Nước dâng bất thường</option>
+        <option value="khac">Sự cố khác</option>
+      </select>
+
+      <label for="terrain">W<sub>địa hình</sub> – mức độ địa hình (1–10)</label>
+      <select id="terrain">
+        <option value="3">3 – Cao, thoát nước tốt</option>
+        <option value="5" selected>5 – Trung bình</option>
+        <option value="7">7 – Trũng thấp, dễ ngập</option>
+        <option value="9">9 – Taluy dốc, đã từng sạt lở</option>
+        <option value="10">10 – Rất nguy hiểm</option>
+      </select>
+
+      <label for="severity">W<sub>cộng đồng</sub> – mức độ báo cáo (1–10)</label>
+      <select id="severity">
+        <option value="2">2 – Nhẹ</option>
+        <option value="5" selected>5 – Trung bình</option>
+        <option value="8">8 – Nặng</option>
+        <option value="10">10 – Rất nặng</option>
+      </select>
+
+      <label for="desc">Mô tả thực tế</label>
+      <textarea id="desc" placeholder="Ví dụ: nước tràn qua mặt cầu tràn, xe máy không đi được..."></textarea>
+
+      <button type="button" id="submitBtn" class="btn-primary">Gửi báo cáo lên bản đồ</button>
+      <p id="formMsg" class="hint"></p>
+
+      <div class="divider"></div>
+
+      <div class="section-title">🛡️ Chế độ Quản trị viên</div>
+      <p class="section-sub">Chỉ tin đã xác thực mới được tính vào cảnh báo đỏ (kiểm duyệt 2 lớp).</p>
+      <button type="button" id="adminBtn" class="btn-admin">🔑 Mở khóa Admin</button>
+      <div id="adminPanel" class="admin-box" style="display:none;">
+        <label for="adminPass">Mật khẩu Admin</label>
+        <input type="password" id="adminPass" placeholder="Mặc định: 123456 – hãy đổi trong code" />
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title">📋 Báo cáo gần đây</div>
+      <div class="filter-row">
+        <button type="button" data-filter="all" class="active">Tất cả</button>
+        <button type="button" data-filter="pending">Chờ duyệt</button>
+        <button type="button" data-filter="verified">Đã duyệt</button>
+      </div>
+      <div id="reportList"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-title">🎨 Chú giải màu</div>
+      <div class="legend">
+        <div><i style="background:var(--safe)"></i>R &lt; 4 · An toàn</div>
+        <div><i style="background:var(--warn)"></i>4 ≤ R &lt; 7 · Cảnh báo</div>
+        <div><i style="background:var(--danger)"></i>R ≥ 7 · Nguy hiểm</div>
+        <div><i style="background:var(--blue)"></i>Điểm sơ tán</div>
+        <div><i style="background:var(--pending)"></i>Chờ xác thực</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sample-note">
+        ⚠️ Điểm trên bản đồ hiện là <strong>dữ liệu mẫu</strong> từ tài liệu hướng dẫn.
+        Hãy thay mảng <code>surveyPoints</code> trong <code>index.html</code> bằng tọa độ bạn ghi được khi đi thực địa.
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /* ============================================================
+       1) CẤU HÌNH – PHẦN BẠN CẦN CHỈNH
+       ============================================================ */
+
+    // ⚠️ ĐỔI mật khẩu này trước khi đưa lên mạng và nộp bài!
+    const ADMIN_PASSWORD = "123456";
+
+    const CENTER = [18.9325, 105.0764];
+
+    /*
+      THAY DANH SÁCH NÀY BẰNG DỮ LIỆU KHẢO SÁT THẬT Ở BƯỚC 1.
+      kind: "risk" = điểm nguy cơ | "shelter" = điểm sơ tán an toàn.
+    */
+    const surveyPoints = [
+      {
+        name: "ĐIỂM MẪU – khu trũng thấp (cần thay bằng khảo sát thật)",
+        lat: 18.9325, lng: 105.0764, terrain: 9,
+        desc: "Ví dụ từ tài liệu: khu vực hay ngập ở Anh Sơn.",
+        kind: "risk", sample: true
+      },
+      {
+        name: "ĐIỂM MẪU – điểm sơ tán an toàn (cần thay bằng khảo sát thật)",
+        lat: 18.9345, lng: 105.0792, terrain: 2,
+        desc: "Ví dụ: trường học / nhà văn hóa xã.",
+        kind: "shelter", sample: true
+      }
+    ];
+
+    /* BƯỚC 5 – Dán firebaseConfig của bạn vào đây để bật Firestore. */
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    /* ============================================================
+       2) TIỆN ÍCH
+       ============================================================ */
+
+    const $ = (id) => document.getElementById(id);
+    const LS_KEY = "canh-bao-thien-tai-reports";
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function riskLevel(R) {
+      if (R >= 7) return { label: "Nguy hiểm", color: "#e0443e", cls: "danger" };
+      if (R >= 4) return { label: "Cảnh báo", color: "#f2a93b", cls: "warn" };
+      return { label: "An toàn", color: "#2e9e57", cls: "safe" };
+    }
+
+    function formatTime(ts) {
+      try {
+        if (ts && typeof ts.toDate === "function") return ts.toDate().toLocaleString("vi-VN");
+        if (ts) return new Date(ts).toLocaleString("vi-VN");
+      } catch (_) {}
+      return "vừa xong";
+    }
+
+    function toast(message, type = "ok") {
+      const box = $("toast");
+      const el = document.createElement("div");
+      el.className = "toast-item " + type;
+      el.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.classList.add("out");
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function loadLocal() {
+      try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }
+      catch (_) { return []; }
+    }
+
+    function saveLocal() { localStorage.setItem(LS_KEY, JSON.stringify(reports)); }
+
+    let reports = loadLocal();
+    let hourlyRain = [];
+    let rainfall24h = 0;
+    let wCongDong = 0;
+    let fb = null;
+    let db = null;
+    let adminUnlocked = false;
+    let selectedLatLng = null;
+    let currentFilter = "all";
+    let reportMarkers = {};
+
+    /* ============================================================
+       3) ĐỒNG HỒ + CHỦ ĐỀ
+       ============================================================ */
+
+    function tickClock() {
+      $("clock").textContent = new Date().toLocaleTimeString("vi-VN", { hour12: false }) + " · " +
+        new Date().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    function applyTheme(theme) {
+      document.body.dataset.theme = theme;
+      $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem("canh-bao-theme") || "light");
+
+    $("themeBtn").onclick = () => {
+      const next = document.body.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("canh-bao-theme", next);
+    };
+
+    /* ============================================================
+       4) BẢN ĐỒ
+       ============================================================ */
+
+    const hasLeaflet = typeof L !== "undefined";
+    if (!hasLeaflet) toast("Không tải được Leaflet – hãy kiểm tra Internet.", "err");
+
+    const map = hasLeaflet ? L.map("map").setView(CENTER, 12) : null;
+    const surveyLayer = hasLeaflet ? L.layerGroup().addTo(map) : null;
+    const reportLayer = hasLeaflet ? L.layerGroup().addTo(map) : null;
+
+    if (map) {
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+
+      map.on("click", (e) => {
+        selectedLatLng = e.latlng;
+        $("coords").textContent = `Tọa độ đã chọn: ${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}`;
+        $("formMsg").textContent = "Đã chọn tọa độ trên bản đồ. Có thể bấm Gửi ngay.";
+      });
+    }
+
+    function markerIcon(color, symbol, cls = "") {
+      return L.divIcon({
+        className: "",
+        html: `<div class="pin ${cls}" style="--c:${color}">${symbol}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+    }
+
+    function wRain() { return Math.min(10, rainfall24h / 12); }
+
+    function overallR() {
+      const risks = surveyPoints.filter((p) => p.kind !== "shelter" && p.terrain);
+      const terrainAvg = risks.reduce((s, p) => s + p.terrain, 0) / Math.max(1, risks.length);
+      return 0.4 * wRain() + 0.35 * (terrainAvg || 5) + 0.25 * wCongDong;
+    }
+
+    function renderSurveyPoints() {
+      if (!surveyLayer) return;
+      surveyLayer.clearLayers();
+      surveyPoints.forEach((p) => {
+        const isShelter = p.kind === "shelter";
+        const R = p.terrain !== undefined ? 0.4 * wRain() + 0.35 * p.terrain + 0.25 * wCongDong : 0;
+        const level = riskLevel(R);
+        const color = isShelter ? "#1e88e5" : level.color;
+        const popup = `
+          <strong>${escapeHtml(p.name)}</strong><br>
+          ${p.sample ? '<em>(dữ liệu mẫu – cần thay)</em><br>' : ''}
+          Tọa độ: ${p.lat}, ${p.lng}<br>
+          ${isShelter ? "🏠 Điểm sơ tán an toàn" : `W_địa_hình: ${p.terrain} · R ≈ ${R.toFixed(1)}`}<br>
+          ${escapeHtml(p.desc)}
+        `;
+        L.marker([p.lat, p.lng], {
+          icon: markerIcon(color, isShelter ? "🏠" : "!", level.cls === "danger" ? "danger" : "")
+        }).bindPopup(popup).addTo(surveyLayer);
+      });
+    }
+
+    function renderReports() {
+      if (reportLayer) reportLayer.clearLayers();
+      reportMarkers = {};
+
+      const verified = reports.filter((r) => r.status === "verified");
+      wCongDong = verified.length
+        ? Math.min(10, (verified.reduce((s, r) => s + Number(r.severity || 5), 0) / verified.length) * Math.min(1, verified.length / 3))
+        : 0;
+
+      reports.forEach((r) => {
+        const isVerified = r.status === "verified";
+        const R = Number(r.R) || 0;
+        const level = riskLevel(R);
+        const color = isVerified ? level.color : "#8795a7";
+        const popup = `
+          <strong>${escapeHtml(r.typeName || r.incident)}</strong><br>
+          Trạng thái: ${isVerified ? "✅ Đã xác thực" : "⌛ Chờ xác thực"}<br>
+          Mô tả: ${escapeHtml(r.desc || "—")}<br>
+          W_địa_hình: ${escapeHtml(r.terrain)} · W_cộng_đồng: ${escapeHtml(r.severity)}<br>
+          R = ${R.toFixed(1)} · ${formatTime(r.createdAt)}
+        `;
+        const marker = L.marker([r.lat, r.lng], {
+          icon: markerIcon(color, isVerified ? "!" : "?", isVerified && level.cls === "danger" ? "danger" : "")
+        }).bindPopup(popup);
+        if (reportLayer) marker.addTo(reportLayer);
+        reportMarkers[r.id] = marker;
+      });
+
+      renderSurveyPoints();
+      renderBanner();
+      renderReportList();
+    }
+
+    function renderBanner() {
+      const R = overallR();
+      const level = riskLevel(R);
+      const pct = Math.min(100, R * 10);
+
+      $("weatherText").textContent = `🌧️ Mưa 24h: ${rainfall24h.toFixed(1)} mm · W_mưa ${wRain().toFixed(1)}/10`;
+      $("riskBadge").textContent = `R = ${R.toFixed(1)} – ${level.label}`;
+      $("riskBadge").style.background = level.color;
+
+      $("statRain").textContent = rainfall24h.toFixed(1);
+      $("rainDesc").textContent = rainDescription(rainfall24h);
+
+      const gauge = $("gauge");
+      gauge.style.setProperty("--p", pct.toFixed(1));
+      gauge.style.setProperty("--c", level.color);
+      $("gaugeValue").textContent = R.toFixed(1);
+      $("gaugeLabel").textContent = level.label;
+      $("gaugeLabel").style.color = level.color;
+
+      const shelters = surveyPoints.filter((p) => p.kind === "shelter").length;
+      $("statSites").textContent = surveyPoints.length;
+      $("statShelter").textContent = `${shelters} điểm sơ tán an toàn`;
+      $("statRiskSites").textContent = `${surveyPoints.length - shelters} điểm nguy cơ`;
+
+      const pending = reports.filter((r) => r.status !== "verified").length;
+      const verified = reports.length - pending;
+      $("statReports").textContent = reports.length;
+      $("statPending").textContent = pending;
+      $("statVerified").textContent = verified;
+    }
+
+    function rainDescription(mm) {
+      if (mm < 1) return "Khô ráo – ít mưa";
+      if (mm < 10) return "Mưa nhỏ";
+      if (mm < 30) return "Mưa vừa – cần chú ý";
+      if (mm < 70) return "Mưa lớn – dễ ngập úng";
+      if (mm < 120) return "Mưa rất lớn – nguy cơ sạt lở";
+      return "Mưa cực lớn – nguy hiểm";
+    }
+
+    function renderRainChart() {
+      const box = $("rainChart");
+      box.innerHTML = "";
+      if (!hourlyRain.length) return;
+      const max = Math.max(...hourlyRain, 1);
+      hourlyRain.forEach((v, i) => {
+        const bar = document.createElement("i");
+        bar.style.height = `${Math.max(3, (v / max) * 100)}%`;
+        bar.title = `Giờ +${i + 1}: ${v.toFixed(1)} mm`;
+        box.appendChild(bar);
+      });
+    }
+
+    function renderReportList() {
+      const box = $("reportList");
+      box.innerHTML = "";
+      const visible = reports.filter((r) => currentFilter === "all" || r.status === currentFilter);
+
+      if (!visible.length) {
+        box.innerHTML = '<p class="hint">Không có báo cáo nào trong bộ lọc này.</p>';
+        return;
+      }
+
+      [...visible].reverse().slice(0, 20).forEach((r) => {
+        const isVerified = r.status === "verified";
+        const div = document.createElement("div");
+        div.className = "report" + (isVerified ? (Number(r.R) >= 7 ? " danger" : " verified") : "");
+
+        const head = document.createElement("div");
+        head.className = "report-head";
+        head.innerHTML =
+          `<span class="status ${isVerified ? "verified" : "pending"}">${isVerified ? "✅ Đã xác thực" : "⌛ Chờ xác thực"}</span>` +
+          `<span>${escapeHtml(r.typeName || r.incident)} · R=${Number(r.R || 0).toFixed(1)}</span>`;
+
+        const sub = document.createElement("small");
+        sub.textContent = `${escapeHtml(r.desc || "—")} · ${formatTime(r.createdAt)}`;
+
+        div.appendChild(head);
+        div.appendChild(sub);
+
+        div.onclick = (e) => {
+          if (e.target.closest("button")) return;
+          const marker = reportMarkers[r.id];
+          if (marker && map) {
+            map.flyTo([r.lat, r.lng], 15, { duration: .8 });
+            setTimeout(() => marker.openPopup(), 700);
+          }
+        };
+
+        if (adminUnlocked) {
+          const actions = document.createElement("div");
+          actions.className = "report-actions";
+          if (!isVerified) {
+            const ok = document.createElement("button");
+            ok.className = "btn-mini btn-approve";
+            ok.textContent = "✔ Duyệt";
+            ok.onclick = () => updateReport(r.id, { status: "verified" });
+            actions.appendChild(ok);
+          }
+          const del = document.createElement("button");
+          del.className = "btn-mini btn-delete";
+          del.textContent = "🗑 Xóa";
+          del.onclick = () => deleteReport(r.id);
+          actions.appendChild(del);
+          div.appendChild(actions);
+        }
+
+        box.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll(".filter-row button").forEach((btn) => {
+      btn.onclick = () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-row button").forEach((b) => b.classList.toggle("active", b === btn));
+        renderReportList();
+      };
+    });
+
+    /* ============================================================
+       5) OPEN-METEO
+       ============================================================ */
+
+    async function loadWeather() {
+      const url =
+        `https://api.open-meteo.com/v1/forecast?latitude=${CENTER[0]}&longitude=${CENTER[1]}` +
+        `&hourly=precipitation&forecast_hours=24&timezone=Asia%2FBangkok`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        hourlyRain = (data.hourly?.precipitation || []).slice(0, 24).map((v) => Number(v) || 0);
+        rainfall24h = hourlyRain.reduce((s, v) => s + v, 0);
+        renderRainChart();
+      } catch (err) {
+        console.error("Open-Meteo error:", err);
+        $("weatherText").textContent = "⚠️ Không lấy được dự báo mưa (kiểm tra Internet).";
+        $("rainDesc").textContent = "Dữ liệu mưa không sẵn sàng";
+      }
+      renderReports();
+    }
+
+    /* ============================================================
+       6) FIREBASE + LƯU DỮ LIỆU
+       ============================================================ */
+
+    async function initFirebase() {
+      const configured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("DAN");
+      if (!configured) {
+        $("storageMode").textContent = "💾 localStorage (chờ firebaseConfig)";
+        return null;
+      }
+      try {
+        const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+        const fsMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        db = fsMod.getFirestore(app);
+        fb = fsMod;
+        $("storageMode").textContent = "🔥 Firebase Firestore";
+
+        fsMod.onSnapshot(
+          fsMod.collection(db, "reports"),
+          (snap) => {
+            reports = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderReports();
+          },
+          (err) => { console.error("Firestore error:", err); toast("Lỗi Firestore: " + err.message, "err"); }
+        );
+        return fb;
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        $("storageMode").textContent = "💾 localStorage (lỗi Firebase)";
+        toast("Không kết nối được Firebase", "err");
+        return null;
+      }
+    }
+
+    async function addReport(data) {
+      if (db && fb) {
+        await fb.addDoc(fb.collection(db, "reports"), {
+          ...data, status: "pending", createdAt: fb.serverTimestamp()
+        });
+      } else {
+        reports.push({ ...data, id: "local-" + Date.now(), status: "pending", createdAt: new Date().toISOString() });
+        saveLocal();
+        renderReports();
+      }
+    }
+
+    async function updateReport(id, patch) {
+      if (db && fb) {
+        await fb.updateDoc(fb.doc(db, "reports", id), patch);
+      } else {
+        const item = reports.find((r) => r.id === id);
+        if (item) Object.assign(item, patch);
+        saveLocal();
+        renderReports();
+      }
+    }
+
+    async function deleteReport(id) {
+      if (db && fb) {
+        await fb.deleteDoc(fb.doc(db, "reports", id));
+      } else {
+        reports = reports.filter((r) => r.id !== id);
+        saveLocal();
+        renderReports();
+      }
+    }
+
+    /* ============================================================
+       7) SỰ KIỆN FORM
+       ============================================================ */
+
+    $("gpsBtn").onclick = () => {
+      if (!navigator.geolocation) {
+        $("formMsg").textContent = "Trình duyệt không hỗ trợ GPS.";
+        toast("Trình duyệt không hỗ trợ GPS", "err");
+        return;
+      }
+      $("formMsg").textContent = "Đang lấy vị trí...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          selectedLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          $("coords").textContent =
+            `📍 GPS: ${selectedLatLng.lat.toFixed(5)}, ${selectedLatLng.lng.toFixed(5)} (±${Math.round(pos.coords.accuracy)} m)`;
+          if (map) map.setView([selectedLatLng.lat, selectedLatLng.lng], 15);
+          $("formMsg").textContent = "Đã lấy GPS thành công.";
+          toast("Đã lấy vị trí GPS thành công");
+        },
+        (err) => {
+          $("formMsg").textContent = "Không lấy được GPS. Hãy nhấn vào bản đồ để chọn tọa độ.";
+          toast("GPS lỗi: " + err.message, "err");
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    };
+
+    $("submitBtn").onclick = async () => {
+      const lat = selectedLatLng ? selectedLatLng.lat : CENTER[0];
+      const lng = selectedLatLng ? selectedLatLng.lng : CENTER[1];
+      const terrain = Number($("terrain").value);
+      const severity = Number($("severity").value);
+      const R = 0.4 * wRain() + 0.35 * terrain + 0.25 * severity;
+
+      const btn = $("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang gửi...";
+      try {
+        await addReport({
+          lat, lng,
+          incident: $("incident").value,
+          typeName: $("incident").selectedOptions[0].textContent,
+          terrain, severity,
+          desc: $("desc").value.trim(),
+          R: Number(R.toFixed(2))
+        });
+        $("formMsg").textContent = "Đã gửi! Tin đang chờ xác thực.";
+        $("desc").value = "";
+        toast("Đã gửi báo cáo · chờ Admin duyệt");
+      } catch (err) {
+        console.error(err);
+        $("formMsg").textContent = "Gửi thất bại: " + err.message;
+        toast("Gửi thất bại: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Gửi báo cáo lên bản đồ";
+      }
+    };
+
+    $("adminBtn").onclick = () => {
+      if (adminUnlocked) {
+        adminUnlocked = false;
+        $("adminPanel").style.display = "none";
+        $("adminBtn").textContent = "🔑 Mở khóa Admin";
+        renderReportList();
+        toast("Đã đóng chế độ Admin");
+        return;
+      }
+      const panel = $("adminPanel");
+      panel.style.display = "block";
+      if ($("adminPass").value === ADMIN_PASSWORD) {
+        adminUnlocked = true;
+        $("adminBtn").textContent = "🔒 Đóng chế độ Admin";
+        renderReportList();
+        toast("Admin đã mở khóa", "ok");
+      } else {
+        $("adminPass").focus();
+        toast("Sai mật khẩu Admin", "err");
+      }
+    };
+
+    $("adminPass").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("adminBtn").click();
+    });
+
+    /* ============================================================
+       8) KHỞI CHẠY
+       ============================================================ */
+
+    (async () => {
+      await initFirebase();
+      await loadWeather();
+      renderReports();
+    })();
+  </script>
+</body>
+</html>

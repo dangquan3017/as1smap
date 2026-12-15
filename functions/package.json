@@ -1,0 +1,17 @@
+{
+  "name": "safemap-functions",
+  "private": true,
+  "description": "Firebase Cloud Function: /api/assistant (Trợ lý AI). Khóa AI lưu trong Secret Manager.",
+  "main": "lib/index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=cjs --outfile=lib/index.js --external:firebase-functions --external:firebase-admin"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

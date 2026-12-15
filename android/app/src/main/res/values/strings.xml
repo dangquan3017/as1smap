@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Anh Sơn SafeMap</string>
+    <string name="title_activity_main">Anh Sơn SafeMap</string>
+    <string name="package_name">vn.anhson.safemap</string>
+    <string name="custom_url_scheme">vn.anhson.safemap</string>
+</resources>

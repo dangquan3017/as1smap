@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Local environment secrets (NEVER commit .env.local to Git)
+.env
+.env.local
+.env.*.local
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+
+# v4.6: Cloud Function build, khóa ký APK (giữ riêng, không đưa lên Git)
+functions/node_modules/
+functions/lib/
+android/keystore/
+android/keystore.properties
+*.jks
+*.apk
+*.zip
+
+# Video demo (lớn, không đưa vào Git)
+*.mp4

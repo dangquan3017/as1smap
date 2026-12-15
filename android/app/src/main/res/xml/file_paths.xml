@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chỉ chia sẻ thư mục riêng của ứng dụng (ảnh/video chụp từ camera), không mở toàn bộ bộ nhớ ngoài. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="captures" path="." />
+    <cache-path name="my_cache_images" path="." />
+</paths>

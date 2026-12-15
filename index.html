@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anh Sơn SafeMap — Trung tâm cảnh báo ngập lụt &amp; sạt lở đất</title>
+<meta name="description" content="Bản đồ số cảnh báo ngập lụt và sạt lở đất tại Anh Sơn, Nghệ An: dự báo mưa, bản đồ rủi ro, trợ lý AI tìm đường an toàn và báo cáo cộng đồng có kiểm duyệt.">
+<meta name="theme-color" content="#063b46">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anh Sơn SafeMap — Cảnh báo ngập lụt &amp; sạt lở đất">
+<meta property="og:description" content="Chỉ số rủi ro R kết hợp mưa dự báo, địa hình và báo cáo cộng đồng theo thời gian thực tại Anh Sơn, Nghệ An.">
+<meta property="og:locale" content="vi_VN">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://embed.windy.com">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Bỏ qua điều hướng, đến nội dung chính</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2.5v14L9 18l6 2 6-2.5v-14L15 6 9 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.2 18-3.2-7.4L3 10.2 21 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10.6 13.6 5.2-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5.5c0 4.7-3.2 8.4-8 9.5-4.8-1.1-8-4.8-8-9.5V6l8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.6 12.2 2.2 2.2 4.6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9a2.6 2.6 0 0 1 5 .9c0 1.6-2.4 2-2.4 3.6M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5 3.5 3.5 0 0 1 17.5 15H7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.3 12 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18h11a4 4 0 0 0 .4-8 6 6 0 0 0-11.3 1.6A3.2 3.2 0 0 0 6 18Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><path d="M12 12 18 7M12 3v2M21 12h-2M12 21v-2M3 12h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V13M12 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 11-8 11S4 15.2 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.2l3.2 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12.3 2.7 2.7 5.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m3 19 6.5-11 4 6 2.5-4L21 19H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m7.5 11 2-1.2 1.4 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 7c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1M3 12c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1M3 17c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M3 16v4a1 1 0 0 0 1 1h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 11h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 14v2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14v2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.7c2.4.7 4 2.6 4 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h.01M7 17h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10.5 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="m4 18 5.5-5.5 4 4 2.5-2.5L21 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.4C2 7.2 4.3 4.5 7.4 4.5c1.9 0 3.4 1 4.6 2.6 1.2-1.6 2.7-2.6 4.6-2.6 3.1 0 5.4 2.7 4.4 6.1C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.7 7-6.6 0-4.4-3.6-6.6-4.6-10.4-1.9 1.4-3 3.4-3 5.5-1.1-.7-1.8-1.9-2-3.3C7.300 7.900 5 10.600 5 14.400 5 18.300 8 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dam" viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l4-3v15M9 9h10v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 13c1 .8 2 .8 3 0s2-.8 3 0M12 16.5c1 .8 2 .8 3 0s2-.8 3 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.4 7.4A17 17 0 0 0 2.5 12s3.5 6 9.5 6a9.6 9.6 0 0 0 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="app-header">
+  <div class="header-main">
+    <a class="brand" href="#/overview" aria-label="Anh Sơn SafeMap — về Bảng tin">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M10 43 25 21l9 12 7-9 14 19H10Z" fill="#fff" opacity=".95"/><path d="M7 49c7-4.5 11-4.5 18 0s11 4.5 18 0 9-4.5 14-1.5" stroke="#f2b855" stroke-width="4.5" stroke-linecap="round"/><circle cx="46" cy="17" r="5" fill="#f2b855"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Anh Sơn <b>SafeMap</b></span>
+        <span class="brand-tag">Trung tâm cảnh báo cộng đồng</span>
+      </span>
+    </a>
+
+    <div class="header-status" aria-label="Trạng thái hệ thống">
+      <span class="status-chip clock" title="Giờ Việt Nam (UTC+7)">
+        <span class="live-dot" aria-hidden="true"></span>
+        <b id="clockTime">--:--:--</b>
+        <span id="clockDate">--/--/----</span>
+      </span>
+      <span class="status-chip" id="onlineChip">
+        <span class="dot" id="onlineDot" aria-hidden="true"></span>
+        <span id="onlineText">Đang kiểm tra mạng</span>
+      </span>
+      <span class="status-chip db" id="dbChip" title="Trạng thái đồng bộ dữ liệu">
+        <svg aria-hidden="true"><use href="#i-database"></use></svg>
+        <span id="dbChipText">Đang kết nối…</span>
+      </span>
+    </div>
+
+    <h1 class="m-title" id="mTitle" aria-live="polite">Anh Sơn SafeMap</h1>
+
+    <div class="header-actions">
+      <a class="m-call" href="tel:112" aria-label="Gọi khẩn cấp 112"><svg aria-hidden="true"><use href="#i-phone"></use></svg><span>112</span></a>
+      <button class="btn btn-ghost btn-sm text-size-btn" type="button" id="largeTextBtn" aria-pressed="false" title="Bật chữ lớn, tương phản cao"><span aria-hidden="true">A<b>A</b></span><span class="sr-only">Chữ lớn</span></button>
+      <div class="header-auth" id="headerAuth"></div>
+      <a class="btn btn-accent btn-sm header-cta" href="#/report">
+        <svg aria-hidden="true"><use href="#i-send"></use></svg><span>Gửi báo cáo</span>
+        <span class="btn-badge" id="headerPending" hidden>0</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="Khu vực chức năng">
+    <div class="tablist" role="tablist" aria-label="Các trang của ứng dụng">
+      <button class="tabbtn is-active" id="tab-overview" role="tab" aria-selected="true" data-tab="overview" tabindex="0">
+        <svg aria-hidden="true"><use href="#i-feed"></use></svg><span>Bảng tin</span>
+      </button>
+      <button class="tabbtn" id="tab-map" role="tab" aria-selected="false" data-tab="map" tabindex="-1">
+        <svg aria-hidden="true"><use href="#i-map"></use></svg><span>Bản đồ</span>
+      </button>
+      <button class="tabbtn" id="tab-forecast" role="tab" aria-selected="false" data-tab="forecast" tabindex="-1">
+        <svg aria-hidden="true"><use href="#i-chart"></use></svg><span>Dự báo</span>
+      </button>
+      <button class="tabbtn" id="tab-community" role="tab" aria-selected="false" data-tab="community" tabindex="-1">
+        <svg aria-hidden="true"><use href="#i-chat"></use></svg><span>Cộng đồng</span>
+      </button>
+      <button class="tabbtn" id="tab-assistant" role="tab" aria-selected="false" data-tab="assistant" tabindex="-1">
+        <svg aria-hidden="true"><use href="#i-ai"></use></svg><span>Trợ lý AI</span>
+      </button>
+      <button class="tabbtn" id="tab-reports" role="tab" aria-selected="false" data-tab="reports" tabindex="-1">
+        <svg aria-hidden="true"><use href="#i-list"></use></svg><span>Báo cáo</span>
+        <span class="tab-badge" id="navPending" hidden>0</span>
+      </button>
+      <button class="tabbtn" id="tab-guide" role="tab" aria-selected="false" data-tab="guide" tabindex="-1">
+        <svg aria-hidden="true"><use href="#i-book"></use></svg><span>Tài liệu</span>
+      </button>
+      <button class="tabbtn" id="tab-admin" role="tab" aria-selected="false" data-tab="admin" tabindex="-1" hidden>
+        <svg aria-hidden="true"><use href="#i-shield"></use></svg><span>Quản trị</span>
+      </button>
+    </div>
+    <div class="tabbar-meta" aria-hidden="true">
+      <span class="kbd-hint"><kbd>Alt</kbd> + <kbd>1–8</kbd> chuyển trang</span>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="app-main" tabindex="-1">
+  <div class="offline-bar" id="offlineBar" role="status" hidden><svg aria-hidden="true"><use href="#i-alert-circle"></use></svg><span><b>Bạn đang ngoại tuyến.</b> Vẫn xem được hướng dẫn, danh bạ khẩn cấp, <a href="#/map">nơi an toàn gần nhất</a> và bản đồ đã xem; báo cáo gửi lúc này sẽ tự gửi khi có mạng (hoặc gửi qua SMS). Gọi ngay <a href="tel:112">112</a> · <a href="tel:114">114</a> · <a href="tel:115">115</a> nếu nguy hiểm.</span></div>
+  <noscript>
+    <div class="page"><div class="callout warn"><svg aria-hidden="true"><use href="#i-warning"></use></svg><span><b>Trình duyệt đang tắt JavaScript.</b> Bản đồ, dự báo mưa và biểu mẫu báo cáo cần JavaScript. Vui lòng bật JavaScript rồi tải lại trang.</span></div></div>
+  </noscript>
+
+  <!-- ================= TRANG: TỔNG QUAN ================= -->
+  <section class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
+    <div class="page">
+      <div class="home-intro">
+        <div>
+          <p class="eyebrow">Bảng tin · Anh Sơn, Nghệ An</p>
+          <h1>Cảnh báo <span class="hl">ngập lụt</span> &amp; <span class="hl">sạt lở đất</span></h1>
+          <p class="lead">Chỉ số rủi ro R kết hợp mưa dự báo, địa hình và báo cáo cộng đồng đã kiểm duyệt.</p>
+        </div>
+        <div class="home-weather" id="homeWeather" aria-label="Thời tiết hiện tại">
+          <span class="hw-ico" aria-hidden="true"><svg><use href="#i-rain"></use></svg></span>
+          <div><b id="homeWeatherTemp">—°C</b><span id="homeWeatherLabel">Đang tải thời tiết…</span></div>
+          <a class="btn btn-ghost btn-xs" href="#/forecast">Chi tiết<svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+      </div>
+
+      <section class="alert-board" id="alertPanel" data-level="watch" aria-live="polite" aria-labelledby="alertTitle">
+        <div class="alert-top">
+          <div class="alert-main">
+            <div class="alert-level"><span class="level-dot" aria-hidden="true"></span><span id="levelLabel">ĐANG TẢI</span></div>
+            <h2 id="alertTitle">Đang tải dữ liệu dự báo mưa…</h2>
+            <p class="alert-advice" id="alertAdvice">Hệ thống đang kết nối Open-Meteo để lấy lượng mưa dự báo 24 giờ tới tại tọa độ trạm quan trắc.</p>
+            <div class="alert-tags">
+              <span class="pill" id="alertSourceBadge"><svg aria-hidden="true"><use href="#i-database"></use></svg>Đang tải</span>
+              <span class="pill" id="alertTimeBadge"><svg aria-hidden="true"><use href="#i-clock"></use></svg>Chưa cập nhật</span>
+              <span class="pill pill-demo" id="simBadge" hidden><svg aria-hidden="true"><use href="#i-sliders"></use></svg>ĐANG MÔ PHỎNG</span>
+            </div>
+          </div>
+          <div class="alert-score" aria-label="Điểm rủi ro R trên thang 10">
+            <div class="score-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-value" id="scoreRingValue" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <span class="score-num" id="alertScore">—</span>
+            </div>
+            <span class="score-den">trên 10</span>
+            <span class="score-label">Điểm rủi ro&nbsp;R</span>
+          </div>
+        </div>
+        <div class="alert-foot">
+          <p class="disclaimer">Công cụ hỗ trợ học tập và truyền thông cộng đồng, <b>không thay thế</b> cảnh báo chính thức của cơ quan chức năng. Khi có nguy hiểm, hãy liên hệ chính quyền địa phương.</p>
+          <div class="alert-actions">
+            <a class="btn btn-outline btn-xs" href="#/forecast">Phân tích rủi ro</a>
+            <a class="btn btn-ghost btn-xs" href="#/map">Xem bản đồ</a>
+          </div>
+        </div>
+      </section>
+
+      <nav class="hub-tabs" id="hubTabs" role="tablist" aria-label="Mục trong Bảng tin">
+        <button type="button" class="hub-tab is-active" role="tab" aria-selected="true" data-hub="hot"><svg aria-hidden="true"><use href="#i-fire"></use></svg><span>Tin nóng</span></button>
+        <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub="live"><svg aria-hidden="true"><use href="#i-feed"></use></svg><span>Tin hiện trường</span></button>
+        <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub="rain"><svg aria-hidden="true"><use href="#i-rain"></use></svg><span>Mưa theo khu vực</span></button>
+        <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub="flood"><svg aria-hidden="true"><use href="#i-road"></use></svg><span>Dự đoán đường ngập</span></button>
+        <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub="hydro"><svg aria-hidden="true"><use href="#i-dam"></use></svg><span>Thủy văn &amp; xả lũ</span></button>
+      </nav>
+
+      <!-- Tin nóng -->
+      <div class="hub-panel" id="hub-hot" role="tabpanel">
+        <div class="kpi-grid">
+        <article class="kpi">
+          <span class="kpi-icon rain" aria-hidden="true"><svg><use href="#i-rain"></use></svg></span>
+          <div class="kpi-body"><span class="kpi-label">Mưa 24 giờ tới</span><b class="kpi-value" id="kpiRain">— <small>mm</small></b><span class="kpi-sub" id="kpiRainProb">Đang chờ dữ liệu</span></div>
+        </article>
+        <article class="kpi">
+          <span class="kpi-icon intensity" aria-hidden="true"><svg><use href="#i-drop"></use></svg></span>
+          <div class="kpi-body"><span class="kpi-label">Cường độ đỉnh</span><b class="kpi-value" id="kpiMax">— <small>mm/h</small></b><span class="kpi-sub" id="kpiMaxTime">Cường độ mưa lớn nhất</span></div>
+        </article>
+        <article class="kpi">
+          <span class="kpi-icon past" aria-hidden="true"><svg><use href="#i-clock"></use></svg></span>
+          <div class="kpi-body"><span class="kpi-label">Mưa 24 giờ qua</span><b class="kpi-value" id="kpiPast">— <small>mm</small></b><span class="kpi-sub">Chỉ để tham khảo</span></div>
+        </article>
+        <article class="kpi">
+          <span class="kpi-icon verified" aria-hidden="true"><svg><use href="#i-check-circle"></use></svg></span>
+          <div class="kpi-body"><span class="kpi-label">Báo cáo đã xác thực</span><b class="kpi-value" id="kpiVerified">—</b><span class="kpi-sub" id="kpiPending">0 báo cáo đang chờ</span></div>
+        </article>
+      </div>
+
+        <div class="hub-grid">
+          <section class="card hot-card" aria-labelledby="hotNewsTitle">
+            <div class="card-head">
+              <div><h3 id="hotNewsTitle">Thông tin nóng</h3><p class="card-sub">Thông báo của quản trị viên, cảnh báo tự động và tin nguy hiểm mới nhất</p></div>
+              <span class="pill" id="hotNewsCount">0</span>
+            </div>
+            <div class="card-body" id="hotNewsList"></div>
+          </section>
+          <div class="hub-side">
+            <section class="card hotspots-card" aria-labelledby="hotspotsTitle">
+          <div class="card-head">
+            <div><h3 id="hotspotsTitle">Điểm nóng gần đây</h3><p class="card-sub">Báo cáo mới nhất chưa bị từ chối · bấm để xem trên bản đồ</p></div>
+            <a class="btn btn-ghost btn-xs" href="#/reports">Xem tất cả<svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <div class="card-body" id="hotspotList"></div>
+        </section>
+
+            <section class="card emergency-card" aria-labelledby="emergencyTitle">
+          <div class="card-head"><div><h3 id="emergencyTitle">Số điện thoại khẩn cấp</h3><p class="card-sub">Bấm để gọi ngay trên điện thoại</p></div><span class="pill pill-danger"><svg aria-hidden="true"><use href="#i-phone"></use></svg>24/7</span></div>
+          <div class="card-body">
+            <div class="hotline-grid">
+              <a class="hotline" href="tel:113"><b>113</b><span>Công an</span></a>
+              <a class="hotline" href="tel:114"><b>114</b><span>Cứu hỏa, cứu nạn</span></a>
+              <a class="hotline" href="tel:115"><b>115</b><span>Cấp cứu y tế</span></a>
+              <a class="hotline" href="tel:112"><b>112</b><span>Tìm kiếm cứu nạn</span></a>
+            </div>
+            <p class="hint" style="margin-top:10px">Khi khẩn cấp, gọi điện trước rồi mới gửi báo cáo. Báo ngay cho trưởng thôn/xóm và chính quyền xã.</p>
+          </div>
+        </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tin hiện trường -->
+      <div class="hub-panel" id="hub-live" role="tabpanel" hidden>
+<section class="card live-feed-card" aria-labelledby="liveFeedTitle">
+        <div class="card-head">
+          <div>
+            <h3 id="liveFeedTitle">Bảng tin hiện trường thời gian thực</h3>
+            <p class="card-sub">Cập nhật tức thì, không cần tải lại trang</p>
+            <div class="feed-filter" role="group" aria-label="Lọc theo mức độ" id="feedFilter">
+              <button type="button" class="is-active" data-level="all">Tất cả</button>
+              <button type="button" data-level="danger">Nguy hiểm</button>
+              <button type="button" data-level="watch">Cảnh báo</button>
+              <button type="button" data-level="safe">Ổn định</button>
+            </div>
+          </div>
+          <div class="live-feed-head-right">
+            <span class="live-sync-pill is-syncing" id="liveSyncStatus"><span class="live-dot"></span>Đang kết nối…</span>
+            <button class="btn btn-outline btn-xs" type="button" id="notifyToggle"><svg aria-hidden="true"><use href="#i-bell"></use></svg><span>Bật thông báo nguy hiểm</span></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="live-feed-grid">
+            <div class="live-feed-list" id="liveFeedList" aria-live="polite"></div>
+
+            <div>
+              <form class="live-feed-compose" id="liveComposeForm" hidden>
+                <h4><svg aria-hidden="true" width="17" height="17"><use href="#i-send"></use></svg>Phát tin hiện trường</h4>
+                <div class="field">
+                  <label for="liveZone">Khu vực / Điểm quan sát</label>
+                  <input id="liveZone" type="text" maxlength="100" placeholder="Ví dụ: Cầu tràn xóm 5, Thị trấn Anh Sơn" required>
+                </div>
+                <div class="field">
+                  <label for="liveLevel">Mức độ hiện trường</label>
+                  <select id="liveLevel">
+                    <option value="safe">Ổn định / An toàn</option>
+                    <option value="watch" selected>Cảnh báo / Theo dõi</option>
+                    <option value="danger">Nguy hiểm / Khẩn cấp</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="liveMessage">Nội dung cập nhật nhanh</label>
+                  <textarea id="liveMessage" rows="3" maxlength="320" placeholder="Ví dụ: Mực nước tại cầu tràn đang dâng nhanh 0,4m, xe máy không nên qua lại." required></textarea>
+                </div>
+                <p class="inline-alert" id="liveFormMsg" hidden></p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="submit" class="btn btn-primary btn-sm" id="liveSubmitBtn"><svg aria-hidden="true"><use href="#i-send"></use></svg>Phát tin trực tiếp</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="liveCancelEditBtn" hidden>Hủy sửa</button>
+                </div>
+              </form>
+
+              <div class="live-feed-locked" id="liveComposeLocked">
+                <h4><svg aria-hidden="true" width="17" height="17"><use href="#i-lock"></use></svg>Đăng nhập để phát tin trực tiếp</h4>
+                <p>Khách truy cập có thể xem luồng tin cộng đồng theo thời gian thực. Để gửi, sửa hoặc xóa bản tin của bạn, hãy đăng nhập.</p>
+                <a class="btn btn-primary btn-sm" href="#/account"><svg aria-hidden="true"><use href="#i-unlock"></use></svg>Đăng nhập / Đăng ký</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- Mưa theo khu vực -->
+      <div class="hub-panel" id="hub-rain" role="tabpanel" hidden>
+        <section class="card rain-area-card" aria-labelledby="rainAreaTitle">
+          <div class="card-head">
+            <div><h3 id="rainAreaTitle">Phân tích lượng mưa theo khu vực</h3><p class="card-sub">Chọn một khu vực để xem mưa đã qua, dự báo và mức rủi ro riêng của khu vực đó</p></div>
+          </div>
+          <div class="card-body">
+            <div class="area-picker">
+              <div class="field">
+                <label for="rainAreaSelect">Khu vực</label>
+                <select id="rainAreaSelect"><option value="">— Chọn khu vực —</option></select>
+              </div>
+              <div class="area-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="rainAreaGps"><svg aria-hidden="true"><use href="#i-gps"></use></svg>Vị trí của tôi</button>
+                <div class="segmented" role="group" aria-label="Khoảng thời gian" id="rainRange">
+                  <button type="button" data-range="24" class="is-active">24 giờ</button>
+                  <button type="button" data-range="72">3 ngày</button>
+                  <button type="button" data-range="168">7 ngày</button>
+                </div>
+              </div>
+            </div>
+            <div id="rainAreaResult" aria-live="polite"><div class="empty-box"><svg aria-hidden="true"><use href="#i-rain"></use></svg><b>Chưa chọn khu vực</b><span>Chọn một khu vực ở trên (hoặc bấm “Vị trí của tôi”) để xem phân tích lượng mưa.</span></div></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Dự đoán đường ngập -->
+      <div class="hub-panel" id="hub-flood" role="tabpanel" hidden>
+        <div class="flood-layout">
+          <section class="card flood-card" aria-labelledby="floodTitle">
+            <div class="card-head">
+              <div><h3 id="floodTitle">Nước dâng tới đâu, đường nào nguy hiểm?</h3><p class="card-sub">Ước tính đoạn đường bị ngập theo độ cao địa hình khi mực sông dâng thêm</p></div>
+            </div>
+            <div class="card-body">
+              <div class="flood-controls">
+                <div class="field">
+                  <label for="floodArea">Khu vực phân tích</label>
+                  <select id="floodArea"></select>
+                </div>
+                <div class="field">
+                  <div class="sf-head"><label for="floodRise">Mực nước sông dâng thêm</label><output id="floodRiseOut" for="floodRise">2,0 m</output></div>
+                  <input type="range" id="floodRise" min="0.5" max="10" step="0.5" value="2">
+                  <div class="flood-presets" aria-label="Mức nước gợi ý">
+                    <button type="button" data-rise="auto">Theo mưa dự báo</button>
+                    <button type="button" data-rise="1">Lũ nhỏ · 1 m</button>
+                    <button type="button" data-rise="3">Lũ vừa · 3 m</button>
+                    <button type="button" data-rise="6">Lũ lớn · 6 m</button>
+                  </div>
+                </div>
+                <div class="flood-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="floodRun"><svg aria-hidden="true"><use href="#i-road"></use></svg>Phân tích đường ngập</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="floodAskAi" disabled><svg aria-hidden="true"><use href="#i-ai"></use></svg>Hỏi AI về kết quả</button>
+                </div>
+              </div>
+              <div id="floodMap" class="flood-map" role="region" aria-label="Bản đồ dự đoán đoạn đường ngập"></div>
+              <div class="flood-legend"><span><i class="fl-sw flooded"></i>Ngập (dưới mực nước)</span><span><i class="fl-sw risk"></i>Nguy cơ (cao hơn mực nước &lt; 1 m)</span><span><i class="fl-sw safe"></i>Cao ráo</span><span><i class="fl-sw river"></i>Sông, suối</span></div>
+            </div>
+          </section>
+          <aside class="card flood-side" aria-labelledby="floodResultTitle">
+            <div class="card-head"><div><h3 id="floodResultTitle">Kết quả</h3><p class="card-sub" id="floodResultSub">Chọn khu vực và mực nước rồi bấm Phân tích</p></div></div>
+            <div class="card-body" id="floodResult" aria-live="polite"></div>
+          </aside>
+        </div>
+        <div class="callout info flood-note"><svg aria-hidden="true"><use href="#i-info"></use></svg><span><b>Cách tính:</b> lấy các tuyến đường từ OpenStreetMap, đo độ cao từng đoạn bằng mô hình số độ cao (Copernicus DEM 90 m qua Open-Meteo), so với mực nước sông thấp nhất trong khu vực cộng thêm mức dâng bạn chọn. Đây là <b>ước tính tham khảo</b>, sai số độ cao vài mét; luôn quan sát thực địa và làm theo hướng dẫn của chính quyền.</span></div>
+      </div>
+
+      <!-- Thủy văn & xả lũ -->
+      <div class="hub-panel" id="hub-hydro" role="tabpanel" hidden>
+        <div class="hydro-grid">
+          <section class="card" aria-labelledby="hydroBulletinTitle">
+            <div class="card-head">
+              <div><h3 id="hydroBulletinTitle">Thông báo xả lũ &amp; bản tin thủy văn</h3><p class="card-sub">Do quản trị viên cập nhật từ thông báo chính thức của Thủy điện Bản Vẽ và Đài Khí tượng Thủy văn</p></div>
+            </div>
+            <div class="card-body" id="hydroBulletins"></div>
+          </section>
+          <section class="card" aria-labelledby="hydroRiverTitle">
+            <div class="card-head">
+              <div><h3 id="hydroRiverTitle">Lưu lượng sông Lam tại Anh Sơn</h3><p class="card-sub" id="hydroRiverSub">Mô hình lũ toàn cầu GloFAS (Copernicus) · tự động</p></div>
+              <span class="pill" id="hydroRiverPill">Đang tải</span>
+            </div>
+            <div class="card-body" id="hydroRiver"></div>
+          </section>
+          <section class="card" aria-labelledby="hydroUpTitle">
+            <div class="card-head">
+              <div><h3 id="hydroUpTitle">Mưa thượng nguồn (lưu vực hồ Bản Vẽ)</h3><p class="card-sub">Mưa lớn ở thượng nguồn là dấu hiệu hồ có thể phải xả lũ sau 1–2 ngày</p></div>
+            </div>
+            <div class="card-body" id="hydroUpstream"></div>
+          </section>
+          <section class="card" aria-labelledby="hydroLinksTitle">
+            <div class="card-head"><div><h3 id="hydroLinksTitle">Nguồn chính thức</h3><p class="card-sub">Luôn đối chiếu với thông báo chính thức</p></div></div>
+            <div class="card-body">
+              <ul class="link-list">
+                <li><a href="https://hochuathuydien.evn.com.vn/" target="_blank" rel="noopener">Thông tin hồ chứa thủy điện (EVN) — mực nước, lưu lượng về/xả hồ Bản Vẽ<svg aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+                <li><a href="https://nchmf.gov.vn/" target="_blank" rel="noopener">Trung tâm Dự báo Khí tượng Thủy văn Quốc gia — cảnh báo lũ, mưa lớn<svg aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+                <li><a href="https://vrain.vn/" target="_blank" rel="noopener">Vrain — lượng mưa đo thực tế tại các trạm<svg aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+              </ul>
+              <p class="hint">Khi có thông báo xả lũ, nước sông Lam đoạn qua Anh Sơn thường dâng sau vài giờ. Không đi qua ngầm, cầu tràn và bãi bồi ven sông.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: DỰ BÁO & RỦI RO ================= -->
+  <section class="tab-panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast" tabindex="-1" hidden>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Dự báo mưa · Chỉ số rủi ro</p>
+          <h2>Dự báo &amp; phân tích rủi ro</h2>
+          <p class="lead">Dự báo mưa 24 giờ tới từ Open-Meteo, cách tính chỉ số R theo từng thành phần và công cụ mô phỏng kịch bản để thuyết trình.</p>
+        </div>
+        <div class="head-actions no-print">
+          <a class="btn btn-outline btn-sm" href="#/method"><svg aria-hidden="true"><use href="#i-book"></use></svg>Xem công thức</a>
+        </div>
+      </div>
+
+      <div class="forecast-top">
+        <aside class="weather-now">
+          <div class="wn-head">
+            <div><span class="wn-kicker">Thời tiết hiện tại</span><b id="weatherNowLabel">Đang kết nối…</b></div>
+            <span class="pill" id="weatherSourcePill"><svg aria-hidden="true"><use href="#i-database"></use></svg>Đang tải</span>
+          </div>
+          <div class="wn-main">
+            <span class="wn-icon" aria-hidden="true"><svg><use href="#i-rain"></use></svg></span>
+            <div class="wn-temp"><span id="weatherTemp">—</span><small>°C</small></div>
+            <div class="wn-sub"><span id="weatherNowSub">Dự báo mưa 24 giờ tới tại trạm Anh Sơn</span><span id="weatherUpdated">Chưa cập nhật</span></div>
+          </div>
+          <div class="wn-grid">
+            <div><span>Độ ẩm</span><b id="weatherHumidity">—</b></div>
+            <div><span>Gió</span><b id="weatherWind">—</b></div>
+            <div><span>Xác suất mưa</span><b id="weatherProb">—</b></div>
+            <div><span>Mưa 24h</span><b id="weatherTotal">—</b></div>
+          </div>
+          <div class="wn-foot">
+            <span class="muted small">Nguồn Open-Meteo · cập nhật tự động</span>
+            <button class="icon-btn" id="refreshWeather" type="button" aria-label="Tải lại dự báo thời tiết" title="Tải lại dự báo">
+              <svg aria-hidden="true"><use href="#i-refresh"></use></svg>
+            </button>
+          </div>
+        </aside>
+
+        <section class="card chart-card" aria-labelledby="chartTitle">
+          <div class="card-head">
+            <div><h3 id="chartTitle">Diễn biến mưa theo giờ</h3><p class="card-sub">Dự báo 24 giờ tới · cột là lượng mưa, đường là cường độ</p></div>
+            <span class="pill" id="chartRange">24 giờ tới</span>
+          </div>
+          <div class="card-body">
+            <div class="rain-chart" id="rainChart" role="img" aria-label="Biểu đồ lượng mưa dự báo theo giờ trong 24 giờ tới"></div>
+            <div class="chart-legend">
+              <span><i class="lg-bar"></i>mm/giờ</span>
+              <span><i class="lg-line"></i>Xu hướng</span>
+              <span><i class="lg-prob"></i>Xác suất</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="forecast-grid">
+        <section class="card risk-card" aria-labelledby="riskTitle">
+          <div class="card-head">
+            <div><h3 id="riskTitle">Chỉ số rủi ro R</h3><p class="card-sub">Mô hình 2 · tách ngập lụt và sạt lở</p></div>
+            <span class="pill" id="riskLevelPill"><svg aria-hidden="true"><use href="#i-shield"></use></svg>Đang tính</span>
+          </div>
+          <div class="card-body">
+            <div class="gauge-wrap">
+              <div id="riskGauge" aria-hidden="true"></div>
+              <div class="gauge-caption">
+                <b id="gaugeLabel">Đang tính toán…</b>
+                <span id="gaugeHint">R = max(<span class="sym">R<sub>ngập</sub></span>, <span class="sym">R<sub>sạt</sub></span>)</span>
+              </div>
+            </div>
+            <div class="terrain-pick">
+              <label for="riskArea"><svg aria-hidden="true"><use href="#i-pin"></use></svg>Khu vực</label>
+              <select id="riskArea"></select>
+            </div>
+            <p class="site-info small muted" id="siteInfo">Đang tính độ dốc và độ trũng từ dữ liệu độ cao…</p>
+            <div class="terrain-pick">
+              <label for="areaTerrain"><svg aria-hidden="true"><use href="#i-mountain"></use></svg>Địa hình (dùng khi chưa có dữ liệu độ cao)</label>
+              <select id="areaTerrain">
+                <option value="2">Bằng phẳng, ven sông</option>
+                <option value="4">Dốc nhẹ</option>
+                <option value="7" selected>Dốc trung bình</option>
+                <option value="9">Dốc đứng</option>
+              </select>
+            </div>
+            <div class="breakdown">
+              <div class="bd-row">
+                <span class="bd-label"><svg aria-hidden="true"><use href="#i-wave"></use></svg>Ngập lụt <span class="muted small" id="floodHint">—</span></span>
+                <span class="bd-value"><b id="rFlood">—</b> <small>/ 10</small></span>
+                <div class="bd-track"><div class="bd-fill rain" id="barFlood"></div></div>
+              </div>
+              <div class="bd-row">
+                <span class="bd-label"><svg aria-hidden="true"><use href="#i-mountain"></use></svg>Sạt lở <span class="muted small" id="slideHint">—</span></span>
+                <span class="bd-value"><b id="rSlide">—</b> <small>/ 10</small></span>
+                <div class="bd-track"><div class="bd-fill terrain" id="barSlide"></div></div>
+              </div>
+              <div class="bd-row">
+                <span class="bd-label"><svg aria-hidden="true"><use href="#i-users"></use></svg>Cộng đồng <span class="muted small" id="cdHint">0 báo cáo trong 3 km / 24h</span></span>
+                <span class="bd-value"><b id="cdBonus">+0</b> <small>điểm</small></span>
+                <div class="bd-track"><div class="bd-fill community" id="barCommunity"></div></div>
+              </div>
+            </div>
+            <div class="risk-note"><svg aria-hidden="true"><use href="#i-info"></use></svg><span><b>Cách tính:</b> mỗi hiện tượng R = <i>mức kích hoạt</i> (mưa, nước sông, xả lũ) × <i>độ nhạy của địa điểm</i> (độ trũng với ngập, độ dốc với sạt lở), cộng tối đa 3 điểm từ báo cáo <b>đã xác thực</b> trong bán kính 3 km. Ngưỡng: R &lt; 4 an toàn · 4–7 cảnh báo · ≥ 7 nguy hiểm. <a href="#/method">Xem phương pháp</a>.</span></div>
+          </div>
+        </section>
+
+        <section class="card area-risk-card" aria-labelledby="areaRiskTitle">
+          <div class="card-head">
+            <div><h3 id="areaRiskTitle">Rủi ro theo khu vực</h3><p class="card-sub">Mưa lấy riêng tại từng khu vực · bấm để xem chi tiết</p></div>
+          </div>
+          <div class="card-body"><div class="area-risk-list" id="areaRiskList"><p class="muted small">Đang tải mưa từng khu vực…</p></div></div>
+        </section>
+
+        <section class="card sim-card" aria-labelledby="simTitle">
+            <div class="card-head">
+              <div><h3 id="simTitle">Mô phỏng kịch bản</h3><p class="card-sub">Chỉ để thuyết trình, không phải dự báo</p></div>
+              <span class="pill pill-demo" id="simState">Đang dùng dự báo</span>
+            </div>
+            <div class="card-body">
+              <label class="switch-row"><input type="checkbox" id="simEnable"><span class="switch" aria-hidden="true"></span><span>Bật mô phỏng rủi ro</span></label>
+              <div class="sim-field">
+                <div class="sf-head"><label for="simRain">Tổng mưa 24 giờ</label><output id="simRainOut" for="simRain">120 mm</output></div>
+                <input type="range" id="simRain" min="0" max="300" step="5" value="120">
+              </div>
+              <div class="sim-field">
+                <div class="sf-head"><label for="simIntensity">Cường độ lớn nhất/giờ</label><output id="simIntensityOut" for="simIntensity">25 mm/h</output></div>
+                <input type="range" id="simIntensity" min="0" max="60" step="1" value="25">
+              </div>
+              <div class="sim-field">
+                <div class="sf-head"><label for="simTerrain">Địa hình đại diện</label></div>
+                <select id="simTerrain" class="field-select">
+                  <option value="2">Bằng phẳng (dốc &lt; 5°)</option>
+                  <option value="4">Dốc nhẹ (5°–15°)</option>
+                  <option value="7" selected>Dốc trung bình (15°–25°)</option>
+                  <option value="9">Dốc đứng (&gt; 25°)</option>
+                </select>
+              </div>
+              <div class="sim-presets" aria-label="Kịch bản mưa gợi ý">
+                <button type="button" data-preset="light">Mưa nhỏ</button>
+                <button type="button" data-preset="medium" class="is-active">Mưa vừa</button>
+                <button type="button" data-preset="heavy">Mưa lớn</button>
+                <button type="button" data-preset="extreme">Cực đoan</button>
+              </div>
+              <div class="sim-warn">Kịch bản chỉ phục vụ minh họa. Báo cáo mới luôn dùng dữ liệu dự báo thật và địa hình bạn chọn.</div>
+              <button type="button" class="btn btn-outline btn-xs btn-block" id="simReset">Về dự báo thực tế</button>
+            </div>
+          </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: CỘNG ĐỒNG (DIỄN ĐÀN) ================= -->
+  <section class="tab-panel" id="panel-community" role="tabpanel" aria-labelledby="tab-community" tabindex="-1" hidden>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Diễn đàn cộng đồng</p>
+          <h2>Cộng đồng vùng lũ</h2>
+          <p class="lead">Chia sẻ tình hình, hình ảnh, video và ghi âm từ nơi bạn ở; hỏi đáp và hỗ trợ nhau trong mùa mưa lũ.</p>
+        </div>
+        <div class="head-actions">
+          <div class="segmented" role="group" aria-label="Sắp xếp bài viết" id="forumSort">
+            <button type="button" data-sort="new" class="is-active">Mới nhất</button>
+            <button type="button" data-sort="hot">Nhiều tương tác</button>
+          </div>
+        </div>
+      </div>
+      <div class="forum-layout">
+        <div class="forum-main">
+          <form class="card forum-compose" id="forumCompose" hidden>
+            <div class="fc-head"><span class="user-avatar" id="forumAvatar">?</span><b id="forumComposeName">Bạn</b></div>
+            <label class="sr-only" for="forumText">Nội dung bài viết</label>
+            <textarea id="forumText" rows="3" maxlength="2000" placeholder="Tình hình chỗ bạn thế nào? Ví dụ: Nước sông Lam đoạn bến cũ đang lên nhanh, đã ngập bãi ngô…"></textarea>
+            <div class="fc-meta">
+              <label class="sr-only" for="forumArea">Khu vực</label>
+              <input id="forumArea" type="text" maxlength="80" placeholder="Khu vực (ví dụ: Xóm 5)">
+              <label class="sr-only" for="forumTopic">Chủ đề</label>
+              <select id="forumTopic">
+                <option value="tinh-hinh">Tình hình hiện trường</option>
+                <option value="hoi-dap">Hỏi đáp</option>
+                <option value="can-giup">Cần hỗ trợ</option>
+                <option value="ho-tro">Có thể hỗ trợ</option>
+                <option value="khac">Khác</option>
+              </select>
+            </div>
+            <div class="fc-media" id="forumMediaPreview"></div>
+            <div class="fc-actions">
+              <label class="btn btn-ghost btn-sm" for="forumImages" title="Thêm ảnh (tối đa 4)"><svg aria-hidden="true"><use href="#i-image"></use></svg><span>Ảnh</span></label>
+              <input id="forumImages" type="file" accept="image/*" multiple hidden>
+              <label class="btn btn-ghost btn-sm" for="forumVideo" title="Thêm video ngắn"><svg aria-hidden="true"><use href="#i-video"></use></svg><span>Video</span></label>
+              <input id="forumVideo" type="file" accept="video/*" hidden>
+              <button type="button" class="btn btn-ghost btn-sm" id="forumRecord" title="Ghi âm"><svg aria-hidden="true"><use href="#i-mic"></use></svg><span>Ghi âm</span></button>
+              <span class="fc-spacer"></span>
+              <button type="submit" class="btn btn-primary btn-sm" id="forumSubmit"><svg aria-hidden="true"><use href="#i-send"></use></svg>Đăng bài</button>
+            </div>
+            <p class="fc-hint">Ảnh tự nén · video tối đa 6 MB (khoảng 30 giây) · ghi âm tối đa 2 phút. Không đăng thông tin cá nhân của người khác.</p>
+            <p class="inline-alert" id="forumMsg" hidden></p>
+          </form>
+          <div class="card forum-locked" id="forumLocked">
+            <svg aria-hidden="true"><use href="#i-lock"></use></svg>
+            <div><b>Đăng nhập để đăng bài và bình luận</b><span>Ai cũng xem được các bài viết. Cần tài khoản để đăng bài, thả tim và bình luận.</span></div>
+            <a class="btn btn-primary btn-sm" href="#/account">Đăng nhập / Đăng ký</a>
+          </div>
+          <div class="forum-filter" role="group" aria-label="Lọc chủ đề" id="forumFilter">
+            <button type="button" data-topic="all" class="is-active">Tất cả</button>
+            <button type="button" data-topic="tinh-hinh">Tình hình</button>
+            <button type="button" data-topic="can-giup">Cần hỗ trợ</button>
+            <button type="button" data-topic="ho-tro">Có thể hỗ trợ</button>
+            <button type="button" data-topic="hoi-dap">Hỏi đáp</button>
+          </div>
+          <div class="forum-list" id="forumList" aria-live="polite"></div>
+          <div class="list-footer"><button class="btn btn-outline btn-xs" type="button" id="forumMore" hidden>Xem thêm bài</button></div>
+        </div>
+        <aside class="forum-side">
+          <section class="card">
+            <div class="card-head"><div><h3>Quy tắc diễn đàn</h3><p class="card-sub">Giữ diễn đàn hữu ích khi khẩn cấp</p></div></div>
+            <div class="card-body">
+              <ul class="checklist">
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Ghi rõ địa điểm, thời gian khi đăng tình hình.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Không chia sẻ tin chưa kiểm chứng; dẫn nguồn khi có.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Không đến gần nơi nguy hiểm để quay phim, chụp ảnh.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Cần cứu giúp khẩn cấp: gọi <a href="tel:112">112</a> trước, rồi mới đăng bài.</span></li>
+              </ul>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head"><div><h3>Muốn báo điểm nguy hiểm?</h3><p class="card-sub">Báo cáo có vị trí sẽ hiện trên bản đồ và được kiểm duyệt</p></div></div>
+            <div class="card-body"><a class="btn btn-accent btn-sm btn-block" href="#/report"><svg aria-hidden="true"><use href="#i-send"></use></svg>Gửi báo cáo hiện trường</a></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: BẢN ĐỒ ================= -->
+  <section class="tab-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" tabindex="-1" hidden>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Bản đồ tình huống</p>
+          <h2>Bản đồ hiện trường</h2>
+          <p class="lead">Tìm địa danh, định vị chính xác và tìm đường tránh điểm ngập, sạt lở.</p>
+        </div>
+        <div class="head-actions">
+          <span class="pill" id="mapDataPill"><svg aria-hidden="true"><use href="#i-layers"></use></svg>Đang hiển thị 0 điểm</span>
+          <button class="btn btn-outline btn-sm" id="mapFitBtn" type="button"><svg aria-hidden="true"><use href="#i-target"></use></svg>Xem tất cả điểm</button>
+          <button class="btn btn-outline btn-sm" id="mapFullscreenBtn" type="button"><svg aria-hidden="true"><use href="#i-fullscreen"></use></svg>Toàn màn hình</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <section class="card map-card" id="mapCard" aria-labelledby="mapTitle">
+          <div class="map-topbar">
+            <div class="map-switch" role="tablist" aria-label="Chế độ bản đồ">
+              <button class="map-switch-btn is-active" type="button" role="tab" aria-selected="true" data-mapview="field">
+                <svg aria-hidden="true"><use href="#i-map"></use></svg>Hiện trường
+              </button>
+              <button class="map-switch-btn" type="button" role="tab" aria-selected="false" data-mapview="google" id="mapGoogleBtn" hidden>
+                <svg aria-hidden="true"><use href="#i-pin"></use></svg>Google Maps
+              </button>
+              <button class="map-switch-btn" type="button" role="tab" aria-selected="false" data-mapview="windy">
+                <svg aria-hidden="true"><use href="#i-wind"></use></svg>Windy
+              </button>
+            </div>
+            <div class="map-top-actions">
+              <span class="pill live-pill"><span class="live-dot" aria-hidden="true"></span><span id="mapLiveLabel">Bản đồ cục bộ</span></span>
+              <div class="segmented" role="group" aria-label="Chọn nền bản đồ" id="baseSwitcher">
+                <button type="button" data-base="street" class="is-active">Đường phố</button>
+                <button type="button" data-base="topo">Địa hình</button>
+                <button type="button" data-base="sat">Vệ tinh</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-search-row" id="mapSearchRow">
+            <form class="map-search" id="placeSearchForm" role="search">
+              <svg aria-hidden="true"><use href="#i-search"></use></svg>
+              <input id="placeQuery" type="search" maxlength="160" placeholder="Tìm địa danh: xã, thôn, cầu, trường…" aria-label="Tìm địa danh" autocomplete="off">
+              <button class="btn btn-primary btn-xs" type="submit">Tìm</button>
+            </form>
+            <button class="btn btn-outline btn-sm" type="button" id="locateBtn"><svg aria-hidden="true"><use href="#i-gps"></use></svg>Định vị chính xác</button>
+            <div class="place-results" id="placeResults" hidden></div>
+          </div>
+
+          <div class="windy-toolbar" id="windyToolbar" hidden>
+            <span class="layer-label"><svg aria-hidden="true"><use href="#i-sliders"></use></svg>Lớp Windy</span>
+            <div class="windy-chips" id="windyLayers" role="group" aria-label="Chọn lớp thời tiết Windy">
+              <button type="button" data-overlay="rain" class="is-active"><svg aria-hidden="true"><use href="#i-rain"></use></svg>Mưa</button>
+              <button type="button" data-overlay="wind"><svg aria-hidden="true"><use href="#i-wind"></use></svg>Gió</button>
+              <button type="button" data-overlay="temp"><svg aria-hidden="true"><use href="#i-temp"></use></svg>Nhiệt độ</button>
+              <button type="button" data-overlay="clouds"><svg aria-hidden="true"><use href="#i-cloud"></use></svg>Mây</button>
+              <button type="button" data-overlay="radar"><svg aria-hidden="true"><use href="#i-radar"></use></svg>Radar</button>
+            </div>
+            <label class="windy-product" for="windyProduct">Mô hình
+              <select id="windyProduct">
+                <option value="ecmwf">ECMWF</option>
+                <option value="gfs">GFS</option>
+                <option value="icon">ICON</option>
+              </select>
+            </label>
+            <a class="btn btn-ghost btn-xs" id="windyOpen" href="https://www.windy.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Mở Windy</a>
+          </div>
+
+          <div class="map-stage">
+            <div id="map" class="leaflet-stage" role="region" aria-label="Bản đồ cảnh báo ngập lụt và sạt lở đất tại Anh Sơn. Bấm vào bản đồ để chọn vị trí báo cáo."></div>
+            <div id="gmap" class="gmap-stage" hidden></div>
+            <div class="locate-banner" id="locateBanner" role="status" hidden></div>
+            <div class="windy-stage" id="windyWrap" hidden>
+              <iframe id="windyFrame" title="Bản đồ thời tiết Windy.com tại Anh Sơn" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <div class="windy-credit">Bản đồ thời tiết: <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy.com</a> · dữ liệu mô hình toàn cầu, chỉ mang tính tham khảo</div>
+            </div>
+
+            <div class="map-layer-dock" id="layerDock" aria-label="Bộ lọc lớp bản đồ">
+              <span class="dock-title"><svg aria-hidden="true"><use href="#i-layers"></use></svg>Lớp</span>
+              <label class="layer-chip"><input type="checkbox" data-layer="station" checked><span class="ldot station"></span>Trạm</label>
+              <label class="layer-chip"><input type="checkbox" data-layer="survey" checked><span class="ldot survey"></span>Nơi an toàn &amp; điểm nguy cơ</label>
+              <label class="layer-chip"><input type="checkbox" data-layer="verified" checked><span class="ldot verified"></span>Đã xác thực</label>
+              <label class="layer-chip"><input type="checkbox" data-layer="pending" checked><span class="ldot pending"></span>Chờ xác thực</label>
+            </div>
+
+            <div class="map-draft" id="mapDraftBanner" hidden>
+              <div><svg aria-hidden="true"><use href="#i-pin"></use></svg><span>Đã chọn <b id="mapDraftCoords">—</b></span></div>
+              <div class="map-draft-actions">
+                <a class="btn btn-primary btn-xs" href="#/report" id="useDraftBtn"><svg aria-hidden="true"><use href="#i-send"></use></svg>Dùng vị trí này</a>
+                <button class="btn btn-ghost btn-xs" type="button" id="clearDraftBtn"><svg aria-hidden="true"><use href="#i-x"></use></svg>Bỏ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-foot">
+            <details class="map-legend" id="mapLegend" open>
+              <summary>Chú giải ký hiệu</summary>
+              <div class="legend-grid">
+                <span class="lg"><i class="lg-pin station"><b>T</b></i>Trạm quan trắc</span>
+                <span class="lg"><i class="lg-pin shelter"><b>A</b></i>Nơi an toàn</span>
+                <span class="lg"><i class="lg-pin survey"><b>!</b></i>Điểm nguy cơ đã khảo sát</span>
+                <span class="lg"><i class="lg-pin safe"><b>N</b></i>Báo cáo · An toàn</span>
+                <span class="lg"><i class="lg-pin watch"><b>N</b></i>Báo cáo · Cảnh báo</span>
+                <span class="lg"><i class="lg-pin danger"><b>N</b></i>Báo cáo · Nguy hiểm</span>
+                <span class="lg"><i class="lg-pin pending"><b>N</b></i>Báo cáo chờ xác thực</span>
+              </div>
+              <p class="legend-codes">Chữ trên ghim báo cáo: <b>N</b> ngập lụt · <b>S</b> sạt lở sườn dốc · <b>B</b> sạt lở bờ sông · <b>Đ</b> đá lăn · <b>X</b> nước chảy xiết · <b>K</b> loại khác</p>
+            </details>
+            <div class="map-coords"><b id="mapCoords">18,9325°B · 105,0764°Đ</b> · zoom <span id="mapZoom">13</span></div>
+          </div>
+          <div class="map-hint" id="mapHint"><svg aria-hidden="true"><use href="#i-info"></use></svg><span>Bấm vào bản đồ để chọn một điểm: dùng làm vị trí báo cáo hoặc điểm đến khi tìm đường.</span></div>
+        </section>
+
+        <aside class="map-side">
+          <section class="card compact-risk" aria-labelledby="mapRiskTitle">
+            <div class="card-head">
+              <div><h3 id="mapRiskTitle">Rủi ro hiện tại</h3><p class="card-sub">Cập nhật theo dự báo và cộng đồng</p></div>
+              <span class="pill" id="mapRiskPill"><svg aria-hidden="true"><use href="#i-shield"></use></svg>Đang tính</span>
+            </div>
+            <div class="card-body">
+              <div class="mini-gauge">
+                <div id="mapRiskGauge" aria-hidden="true"></div>
+                <div><b id="mapRiskScore">—</b><span id="mapRiskLabel">Đang tính</span></div>
+              </div>
+              <div class="mini-breakdown">
+                <span>Ngập <b id="mapWrain">—</b></span>
+                <span>Sạt lở <b id="mapWterrain">—</b></span>
+                <span>Cộng đồng <b id="mapWcommunity">—</b></span>
+              </div>
+              <div class="mini-note" id="mapRiskNote">Chỉ báo cáo đã xác thực trong 3 km, 24 giờ qua được tính.</div>
+            </div>
+          </section>
+
+          <section class="card route-card" aria-labelledby="routeTitle">
+            <div class="card-head">
+              <div><h3 id="routeTitle">Tìm đường an toàn</h3><p class="card-sub">Ưu tiên tuyến tránh điểm ngập, sạt lở đã biết</p></div>
+            </div>
+            <form class="card-body route-form" id="routeForm">
+              <div class="field">
+                <label for="routeFrom">Đi từ</label>
+                <select id="routeFrom">
+                  <option value="me">Vị trí của tôi (GPS)</option>
+                  <option value="base">Trạm Anh Sơn</option>
+                  <option value="draft">Điểm đã chọn trên bản đồ</option>
+                  <option value="place">Địa danh vừa tìm</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="routeTo">Đến</label>
+                <select id="routeTo"></select>
+              </div>
+              <div class="route-actions">
+                <div class="segmented" role="group" aria-label="Phương tiện" id="routeMode">
+                  <button type="button" data-mode="driving" class="is-active">Xe</button>
+                  <button type="button" data-mode="walking">Đi bộ</button>
+                </div>
+                <button class="btn btn-primary btn-sm" type="submit" id="routeBtn"><svg aria-hidden="true"><use href="#i-route"></use></svg>Tìm đường</button>
+              </div>
+              <div id="routeResult" aria-live="polite"></div>
+            </form>
+          </section>
+
+          <section class="card map-hotspots" aria-labelledby="mapHotspotTitle">
+            <div class="card-head">
+              <div><h3 id="mapHotspotTitle">Điểm cần chú ý</h3><p class="card-sub">Bấm để bay tới điểm trên bản đồ</p></div>
+              <span class="pill" id="mapHotspotCount">0</span>
+            </div>
+            <div class="card-body" id="mapHotspotList"></div>
+          </section>
+
+          <section class="card shelter-card" aria-labelledby="shelterTitle">
+            <div class="card-head">
+              <div><h3 id="shelterTitle">Nơi an toàn gần nhất</h3><p class="card-sub" id="shelterOrigin">Tính từ trạm Anh Sơn</p></div>
+              <button class="btn btn-outline btn-xs" type="button" id="shelterGpsBtn"><svg aria-hidden="true"><use href="#i-gps"></use></svg>Vị trí của tôi</button>
+            </div>
+            <div class="card-body" id="shelterList"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: TRỢ LÝ AI ================= -->
+  <section class="tab-panel" id="panel-assistant" role="tabpanel" aria-labelledby="tab-assistant" tabindex="-1" hidden>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow" id="aiProvider">Trợ lý AI</p>
+          <h2>Trợ lý AI cứu hộ</h2>
+          <p class="lead">Hỏi bằng tiếng Việt: nơi nào đang ngập, sạt lở; nơi trú ẩn gần nhất; đường nào an toàn để sơ tán hoặc tiếp cận cứu hộ.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="aiNewChat"><svg aria-hidden="true"><use href="#i-refresh"></use></svg>Cuộc trò chuyện mới</button>
+        </div>
+      </div>
+
+      <div class="ai-layout">
+        <section class="card ai-chat" aria-label="Trò chuyện với trợ lý">
+          <div class="ai-log" id="aiLog" aria-live="polite"></div>
+          <div class="callout warn ai-notice" id="aiNotice" hidden></div>
+          <form class="ai-form" id="aiForm">
+            <label class="sr-only" for="aiInput">Câu hỏi cho trợ lý</label>
+            <textarea id="aiInput" rows="2" maxlength="2000" placeholder="Ví dụ: Tìm đường an toàn từ vị trí của tôi tới nơi trú ẩn gần nhất"></textarea>
+            <button class="btn btn-primary" type="submit" id="aiSend"><svg aria-hidden="true"><use href="#i-send"></use></svg><span>Gửi</span></button>
+          </form>
+          <p class="ai-foot">AI có thể sai. Khi nguy hiểm, gọi <a href="tel:112">112</a> · <a href="tel:114">114</a> · <a href="tel:115">115</a> trước.</p>
+        </section>
+
+        <aside class="card ai-side" aria-label="Bản đồ kết quả">
+          <div class="card-head"><div><h3>Bản đồ kết quả</h3><p class="card-sub" id="aiMapNote">Địa điểm và tuyến đường trợ lý tìm được</p></div>
+            <a class="btn btn-ghost btn-xs" href="#/map">Mở bản đồ lớn</a></div>
+          <div id="aiMap" class="ai-map" role="region" aria-label="Bản đồ kết quả của trợ lý"></div>
+          <div class="card-body" id="aiRouteBox"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: GỬI BÁO CÁO ================= -->
+  <section class="tab-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" tabindex="-1" hidden>
+    <div class="page">
+      <nav class="subnav no-print" aria-label="Mục con">
+        <a class="subnav-link" href="#/reports"><svg aria-hidden="true"><use href="#i-list"></use></svg>Danh sách báo cáo</a>
+        <a class="subnav-link is-active" href="#/report" aria-current="page"><svg aria-hidden="true"><use href="#i-send"></use></svg>Gửi báo cáo mới</a>
+      </nav>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Kênh phản ánh hiện trường</p>
+          <h2>Gửi báo cáo &amp; chờ xác thực</h2>
+          <p class="lead">Mỗi báo cáo có mã tra cứu và hiện lên bản đồ ngay sau khi gửi. Cần đăng nhập để hạn chế tin giả.</p>
+        </div>
+        <div class="head-actions">
+          <span class="pill pill-watch" id="formPendingPill"><svg aria-hidden="true"><use href="#i-clock"></use></svg>0 chờ xác thực</span>
+          <a class="btn btn-outline btn-sm" href="#/reports"><svg aria-hidden="true"><use href="#i-list"></use></svg>Xem danh sách</a>
+        </div>
+      </div>
+
+      <div class="report-layout">
+        <form id="reportForm" class="card form-card" novalidate>
+          <div class="card-head">
+            <div><h3>Biểu mẫu hiện trường</h3><p class="card-sub">Bốn bước ngắn<span class="kbd-only"> · <kbd>Ctrl</kbd> + <kbd>Enter</kbd> để gửi nhanh</span></p></div>
+            <span class="pill" id="reportDraftState"><svg aria-hidden="true"><use href="#i-pin"></use></svg>Chưa chọn vị trí</span>
+          </div>
+          <div class="card-body">
+            <div class="report-locked" id="reportAuthBanner">
+              <span class="rl-ico"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>
+              <div>
+                <b>Đăng nhập trước khi điền báo cáo</b>
+                <p>Để hạn chế tin giả, chỉ thành viên đã đăng nhập mới gửi được báo cáo. Đăng nhập chỉ mất vài giây và biểu mẫu sẽ mở ngay.</p>
+                <div class="rl-actions"><a class="btn btn-primary btn-sm" href="#/account?next=report"><svg aria-hidden="true"><use href="#i-unlock"></use></svg>Đăng nhập / Đăng ký</a><a class="btn btn-ghost btn-sm" href="tel:112"><svg aria-hidden="true"><use href="#i-phone"></use></svg>Khẩn cấp: gọi 112</a></div>
+              </div>
+            </div>
+            <fieldset class="fstep">
+              <legend><span class="num">1</span>Vị trí điểm báo cáo</legend>
+              <div class="gps-row">
+                <button type="button" class="btn btn-outline btn-sm" id="gpsBtn"><svg aria-hidden="true"><use href="#i-gps"></use></svg>Lấy vị trí GPS</button>
+                <button type="button" class="icon-btn" id="clearPointBtn" aria-label="Xóa vị trí đã chọn" title="Xóa vị trí"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+                <a class="btn btn-ghost btn-sm" href="#/map" id="pickOnMapLink"><svg aria-hidden="true"><use href="#i-map"></use></svg>Chọn trên bản đồ lớn</a>
+              </div>
+              <div class="coord-grid">
+                <div class="field">
+                  <label for="rLat">Vĩ độ (°B)</label>
+                  <input id="rLat" type="text" inputmode="decimal" placeholder="18,93250" autocomplete="off" aria-describedby="gpsStatus">
+                </div>
+                <div class="field">
+                  <label for="rLng">Kinh độ (°Đ)</label>
+                  <input id="rLng" type="text" inputmode="decimal" placeholder="105,07640" autocomplete="off" aria-describedby="gpsStatus">
+                </div>
+              </div>
+              <div id="pickerMap" class="picker-map" role="region" aria-label="Bản đồ nhỏ để chọn vị trí báo cáo"></div>
+              <p class="gps-status" id="gpsStatus">Bấm trên bản đồ nhỏ hoặc dùng GPS. Nếu bỏ trống, hệ thống dùng vị trí trạm quan trắc.</p>
+            </fieldset>
+
+            <fieldset class="fstep">
+              <legend><span class="num">2</span>Loại sự cố</legend>
+              <div class="type-grid" id="typeGrid">
+                <label class="type-opt"><input type="radio" name="incident" value="ngap"><span class="to-inner"><svg aria-hidden="true"><use href="#i-wave"></use></svg>Ngập lụt, nước dâng</span></label>
+                <label class="type-opt"><input type="radio" name="incident" value="satlo"><span class="to-inner"><svg aria-hidden="true"><use href="#i-mountain"></use></svg>Sạt lở sườn dốc</span></label>
+                <label class="type-opt"><input type="radio" name="incident" value="bosong"><span class="to-inner"><svg aria-hidden="true"><use href="#i-wave"></use></svg>Sạt lở bờ sông</span></label>
+                <label class="type-opt"><input type="radio" name="incident" value="dalan"><span class="to-inner"><svg aria-hidden="true"><use href="#i-mountain"></use></svg>Đá lăn, đất trượt</span></label>
+                <label class="type-opt"><input type="radio" name="incident" value="nuocchay"><span class="to-inner"><svg aria-hidden="true"><use href="#i-drop"></use></svg>Dòng chảy xiết</span></label>
+                <label class="type-opt"><input type="radio" name="incident" value="khac"><span class="to-inner"><svg aria-hidden="true"><use href="#i-info"></use></svg>Loại khác</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="fstep">
+              <legend><span class="num">3</span>Mức độ &amp; địa hình</legend>
+              <div class="sev-grid" role="radiogroup" aria-label="Mức độ sự cố">
+                <label class="sev-opt low"><input type="radio" name="severity" value="low"><span class="so-inner">Nhẹ</span></label>
+                <label class="sev-opt med"><input type="radio" name="severity" value="medium" checked><span class="so-inner">Trung bình</span></label>
+                <label class="sev-opt high"><input type="radio" name="severity" value="high"><span class="so-inner">Nghiêm trọng</span></label>
+              </div>
+              <div class="field" style="margin-top:10px">
+                <label for="terrainSelect">Độ dốc tại điểm báo cáo</label>
+                <select id="terrainSelect">
+                  <option value="">— Chọn mức địa hình —</option>
+                  <option value="2">Bằng phẳng (dốc &lt; 5°) · W = 2</option>
+                  <option value="4" selected>Dốc nhẹ (5°–15°) · W = 4</option>
+                  <option value="7">Dốc trung bình (15°–25°) · W = 7</option>
+                  <option value="9">Dốc đứng (&gt; 25°) · W = 9</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset class="fstep">
+              <legend><span class="num">4</span>Mô tả &amp; hình ảnh</legend>
+              <div class="field">
+                <label for="locationName">Địa điểm / mốc nhận diện</label>
+                <input id="locationName" type="text" maxlength="80" placeholder="Ví dụ: Cầu tràn xóm 5" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="descInput">Mô tả hiện trường <span class="req">*</span></label>
+                <textarea id="descInput" maxlength="500" placeholder="Ví dụ: nước ngập khoảng 0,5 m tại cửa nhà dân, có vết nứt dài trên sườn đồi…"></textarea>
+                <div class="counter"><span id="descCount">0</span>/500</div>
+              </div>
+              <div class="field">
+                <span class="lbl">Ảnh hiện trường (không bắt buộc)</span>
+                <div class="photo-row">
+                  <img class="photo-preview" id="photoPreview" alt="Ảnh xem trước">
+                  <label class="btn btn-outline btn-sm" for="photoInput"><svg aria-hidden="true"><use href="#i-camera"></use></svg>Chọn ảnh</label>
+                  <input id="photoInput" type="file" accept="image/*">
+                  <button type="button" class="btn btn-ghost btn-xs" id="removePhoto" hidden><svg aria-hidden="true"><use href="#i-trash"></use></svg>Xóa ảnh</button>
+                </div>
+                <p class="hint">Ảnh được nén tự động trước khi gửi.</p>
+              </div>
+            </fieldset>
+
+            <details class="form-more">
+              <summary><span><svg aria-hidden="true"><use href="#i-users"></use></svg>Thông tin người gửi (không bắt buộc)</span><svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+              <div class="form-more-body">
+                <div class="field">
+                  <label for="reporterName">Họ tên / đơn vị (chỉ quản trị viên xem được)</label>
+                  <input id="reporterName" type="text" maxlength="60" placeholder="Ví dụ: Nguyễn Văn A — thôn 5" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="reporterPhone">Số điện thoại liên hệ (chỉ quản trị viên xem được)</label>
+                  <input id="reporterPhone" type="tel" maxlength="20" placeholder="Không bắt buộc" autocomplete="tel">
+                </div>
+                <p class="hint">Họ tên và số điện thoại được lưu riêng, không hiển thị công khai — chỉ bạn và quản trị viên đọc được.</p>
+              </div>
+            </details>
+
+            <label class="consent">
+              <input type="checkbox" id="consentCheck">
+              <span>Tôi xác nhận thông tin phản ánh trung thực và đồng ý để báo cáo được hiển thị công khai trên bản đồ (không kèm thông tin nhạy cảm).</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block" id="submitBtn"><svg aria-hidden="true"><use href="#i-pin"></use></svg>Gửi báo cáo &amp; ghim lên bản đồ</button>
+              <button type="button" class="btn btn-outline btn-block" id="smsReportBtn"><svg aria-hidden="true"><use href="#i-chat"></use></svg>Mất mạng? Gửi qua SMS</button>
+              <button type="reset" class="btn btn-ghost btn-sm" id="resetFormBtn"><svg aria-hidden="true"><use href="#i-refresh"></use></svg>Làm mới</button>
+            </div>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+            <div class="form-success" id="formSuccess" hidden>
+              <span class="fs-ico"><svg aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+              <div class="fs-body"><b id="successTitle">Đã gửi báo cáo!</b><span id="successText">Báo cáo đang chờ quản trị viên xác thực.</span></div>
+              <div class="fs-actions">
+                <button type="button" class="btn btn-xs btn-primary" id="successMapBtn">Xem trên bản đồ</button>
+                <button type="button" class="btn btn-xs btn-outline" id="successSmsBtn" hidden>Gửi qua SMS</button>
+                <button type="button" class="btn btn-xs btn-outline" id="successNewBtn">Gửi báo cáo khác</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <aside class="form-side">
+          <section class="card live-summary" aria-labelledby="summaryTitle">
+            <div class="card-head"><div><h3 id="summaryTitle">Tóm tắt trước khi gửi</h3><p class="card-sub">Kiểm tra nhanh vị trí và mức rủi ro</p></div></div>
+            <div class="card-body">
+              <div class="summary-risk">
+                <div class="sr-score"><span id="formRiskR">—</span><small>/ 10</small></div>
+                <div><b id="formRiskLabel">Chưa tính</b><span id="formRiskHint">Đang chờ vị trí và dữ liệu thời tiết</span></div>
+              </div>
+              <div class="summary-rows">
+                <div><span>Vị trí</span><b id="formSummaryCoords">Chưa chọn — dùng trạm</b></div>
+                <div><span>Loại sự cố</span><b id="formSummaryType">Chưa chọn</b></div>
+                <div><span>Mức độ</span><b id="formSummarySeverity">Trung bình</b></div>
+                <div><span>Địa hình</span><b id="formSummaryTerrain">Dốc nhẹ</b></div>
+              </div>
+              <div class="risk-note compact"><svg aria-hidden="true"><use href="#i-info"></use></svg><span>R của báo cáo dùng dự báo thật, không dùng kịch bản mô phỏng.</span></div>
+            </div>
+          </section>
+
+          <section class="card safety-card">
+            <div class="card-head"><div><h3>Trước khi gửi</h3><p class="card-sub">Ưu tiên an toàn bản thân</p></div></div>
+            <div class="card-body">
+              <ul class="checklist">
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Không đến gần dòng nước xiết, mép sông hoặc chân dốc đang sạt lở.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Ghi rõ mốc nhận diện để người khác tìm được điểm báo cáo.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Số điện thoại chỉ quản trị viên xem được, dùng để xác minh khi cần.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg><span>Khi khẩn cấp, gọi <b>113</b>, <b>114</b> hoặc <b>115</b> trước khi gửi báo cáo.</span></li>
+              </ul>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: DANH SÁCH BÁO CÁO ================= -->
+  <section class="tab-panel" id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="-1" hidden>
+    <div class="page">
+      <nav class="subnav no-print" aria-label="Mục con">
+        <a class="subnav-link is-active" href="#/reports" aria-current="page"><svg aria-hidden="true"><use href="#i-list"></use></svg>Danh sách báo cáo</a>
+        <a class="subnav-link" href="#/report"><svg aria-hidden="true"><use href="#i-send"></use></svg>Gửi báo cáo mới</a>
+      </nav>
+      <div class="print-only print-head">
+        <div><h1>Anh Sơn SafeMap — Báo cáo tổng hợp</h1><p>Bản đồ số cảnh báo ngập lụt &amp; sạt lở đất · Anh Sơn, Nghệ An</p></div>
+        <div><p>Ngày in: <b id="printDate">—</b></p><p>Điểm rủi ro R: <b id="printR">—</b></p></div>
+      </div>
+
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Dữ liệu cộng đồng</p>
+          <h2>Danh sách báo cáo hiện trường</h2>
+          <p class="lead">Lọc, tìm kiếm, xem ảnh và vị trí từng báo cáo. Quản trị viên xác thực hoặc từ chối trong tab Quản trị; chỉ báo cáo đã xác thực trong 24 giờ mới tác động tới chỉ số cộng đồng.</p>
+        </div>
+        <div class="head-actions no-print">
+          <button class="btn btn-outline btn-sm" id="printBtn" type="button"><svg aria-hidden="true"><use href="#i-print"></use></svg>In tổng hợp</button>
+          <a class="btn btn-primary btn-sm" href="#/report"><svg aria-hidden="true"><use href="#i-plus"></use></svg>Báo cáo mới</a>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <article class="stat-card"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-database"></use></svg></span><div><b id="statTotal">0</b><span>Tổng số báo cáo</span></div></article>
+        <article class="stat-card watch"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span><div><b id="statPending">0</b><span>Chờ xác thực</span></div></article>
+        <article class="stat-card safe"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-check-circle"></use></svg></span><div><b id="statVerified">0</b><span>Đã xác thực / 24h</span></div></article>
+        <article class="stat-card danger"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-x"></use></svg></span><div><b id="statRejected">0</b><span>Đã từ chối</span></div></article>
+      </div>
+
+      <section class="card reports-board" aria-labelledby="reportsBoardTitle">
+        <div class="reports-toolbar no-print">
+          <div class="status-tabs" role="tablist" aria-label="Lọc theo trạng thái">
+            <button class="status-tab is-active" type="button" role="tab" aria-selected="true" data-status="all">Tất cả <span id="countAll">0</span></button>
+            <button class="status-tab" type="button" role="tab" aria-selected="false" data-status="pending">Chờ xác thực <span id="countPending">0</span></button>
+            <button class="status-tab" type="button" role="tab" aria-selected="false" data-status="verified">Đã xác thực <span id="countVerified">0</span></button>
+            <button class="status-tab" type="button" role="tab" aria-selected="false" data-status="rejected">Từ chối <span id="countRejected">0</span></button>
+          </div>
+          <div class="report-filters">
+            <label class="sr-only" for="typeFilter">Lọc theo loại sự cố</label>
+            <select id="typeFilter">
+              <option value="all">Tất cả loại sự cố</option>
+              <option value="ngap">Ngập lụt, nước dâng</option>
+              <option value="satlo">Sạt lở sườn dốc</option>
+              <option value="bosong">Sạt lở bờ sông</option>
+              <option value="dalan">Đá lăn, đất trượt</option>
+              <option value="nuocchay">Dòng chảy xiết</option>
+              <option value="khac">Loại khác</option>
+            </select>
+            <label class="search-field">
+              <svg aria-hidden="true"><use href="#i-search"></use></svg>
+              <input id="reportSearch" type="search" placeholder="Tìm địa điểm, mô tả, mã…" aria-label="Tìm kiếm báo cáo">
+              <kbd>/</kbd>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-summary no-print" id="filterSummary"></div>
+        <div class="report-list" id="reportList" aria-live="polite"></div>
+        <div class="list-footer no-print">
+          <p id="listCount">Đang hiển thị 0 báo cáo</p>
+          <button class="btn btn-outline btn-xs" type="button" id="loadMore">Xem thêm</button>
+        </div>
+        <div class="board-note no-print"><svg aria-hidden="true"><use href="#i-shield"></use></svg><span>Báo cáo bị từ chối vẫn được lưu để tra cứu nhưng không hiển thị trên bản đồ và không tính vào chỉ số.</span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: TÀI KHOẢN & HỒ SƠ AN TOÀN (PROTECTED) ================= -->
+  <section class="tab-panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account" tabindex="-1" hidden>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Tài khoản thành viên</p>
+          <h2>Tài khoản &amp; Bảng điều khiển thành viên</h2>
+          <p class="lead">Đăng nhập để gửi báo cáo, phát tin hiện trường và lưu phương án an toàn của gia đình. Hồ sơ chỉ bạn xem được.</p>
+        </div>
+      </div>
+
+      <!-- View 1: Logged Out (Access Protection + Sign Up / Login) -->
+      <div id="accountGuestView" class="account-grid">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h3>Xác thực người dùng</h3>
+              <p class="card-sub">Chọn Đăng nhập hoặc Tạo tài khoản mới</p>
+            </div>
+            
+          </div>
+          <div class="card-body">
+            <div class="auth-tabs" role="tablist" aria-label="Chế độ xác thực">
+              <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-authtab="login">Đăng nhập</button>
+              <button type="button" class="auth-tab" role="tab" aria-selected="false" data-authtab="signup">Đăng ký mới</button>
+            </div>
+
+            <p class="inline-alert" id="authFormMsg" role="status" aria-live="polite" hidden></p>
+
+            <form id="loginForm" class="auth-form">
+              <div class="field">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" autocomplete="email" placeholder="tenban@example.com" required>
+              </div>
+              <div class="field">
+                <div class="label-row"><label for="loginPassword">Mật khẩu</label><button type="button" class="link-btn" id="forgotPasswordBtn">Quên mật khẩu?</button></div>
+                <div class="pw-field">
+                  <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="loginPassword" aria-label="Hiện mật khẩu" aria-pressed="false"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn"><svg aria-hidden="true"><use href="#i-unlock"></use></svg>Đăng nhập</button>
+            </form>
+
+            <form id="signupForm" class="auth-form" hidden>
+              <div class="field">
+                <label for="signupName">Họ tên hiển thị <span class="req">*</span></label>
+                <input id="signupName" type="text" maxlength="80" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" required>
+              </div>
+              <div class="field">
+                <label for="signupEmail">Email <span class="req">*</span></label>
+                <input id="signupEmail" type="email" autocomplete="email" placeholder="tenban@example.com" required>
+              </div>
+              <div class="field">
+                <label for="signupPassword">Mật khẩu (tối thiểu 6 ký tự) <span class="req">*</span></label>
+                <div class="pw-field">
+                  <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Ít nhất 6 ký tự" required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="signupPassword" aria-label="Hiện mật khẩu" aria-pressed="false"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="signupPassword2">Nhập lại mật khẩu <span class="req">*</span></label>
+                <div class="pw-field">
+                  <input id="signupPassword2" type="password" autocomplete="new-password" minlength="6" placeholder="Nhập lại đúng mật khẩu trên" required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="signupPassword2" aria-label="Hiện mật khẩu" aria-pressed="false"><svg aria-hidden="true"><use href="#i-eye"></use></svg></button>
+                </div>
+                <span class="field-hint" id="signupPwMatch" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="signupArea">Khu vực / Thôn / Xã</label>
+                <input id="signupArea" type="text" maxlength="100" placeholder="Ví dụ: Xóm 5, Thị trấn Anh Sơn">
+              </div>
+              <div class="field">
+                <label for="signupGoal">Mục tiêu theo dõi an toàn</label>
+                <input id="signupGoal" type="text" maxlength="120" placeholder="Ví dụ: Cảnh báo ngập cầu tràn &amp; bảo vệ người già">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="signupSubmitBtn"><svg aria-hidden="true"><use href="#i-shield"></use></svg>Tạo tài khoản &amp; Bắt đầu</button>
+            </form>
+          </div>
+        </section>
+
+        <aside class="protected-banner">
+          <h3><svg aria-hidden="true" width="20" height="20"><use href="#i-shield"></use></svg>Vì sao cần đăng nhập?</h3>
+          <p>Khách vẫn xem được bản đồ và dự báo. Gửi báo cáo, phát tin và lưu hồ sơ cần tài khoản.</p>
+          <ul class="protected-checklist">
+            <li><svg aria-hidden="true"><use href="#i-check-circle"></use></svg><span>Hồ sơ hộ gia đình chỉ chủ tài khoản đọc và sửa được.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"></use></svg><span>Phiên đăng nhập được giữ khi tải lại trang.</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- View 2: Logged In (Protected Member Safety Dashboard) -->
+      <div id="accountMemberView" class="dashboard-shell" hidden>
+        <section class="dashboard-banner">
+          <div class="dashboard-user">
+            <span class="dashboard-avatar" id="dashAvatar">M</span>
+            <div>
+              <h3 id="dashName">Thành viên</h3>
+              <p id="dashEmail">—</p>
+              <div class="dashboard-meta-pills" style="margin-top:6px">
+                <span class="pill" id="dashRolePill">Thành viên đã xác thực</span>
+                <span class="pill" id="dashUpdatedAt">—</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-accent btn-sm" id="dashLogoutBtn"><svg aria-hidden="true"><use href="#i-lock"></use></svg>Đăng xuất</button>
+        </section>
+
+        <div class="account-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Hồ sơ an toàn &amp; Phương án ứng phó</h3>
+                <p class="card-sub">Chỉ bạn xem được</p>
+              </div>
+              <span class="pill pill-safe"><svg aria-hidden="true"><use href="#i-shield"></use></svg>Riêng tư 100%</span>
+            </div>
+            <div class="card-body">
+              <div id="memberProfileSkeleton" class="skeleton-stack" hidden>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+              <form id="memberProfileForm" class="profile-form-grid">
+                <div class="field">
+                  <label for="mpDisplayName">Tên hiển thị <span class="req">*</span></label>
+                  <input id="mpDisplayName" type="text" maxlength="80" required>
+                </div>
+                <div class="field">
+                  <label for="mpZone">Khu vực / Thôn / Xã tại Anh Sơn <span class="req">*</span></label>
+                  <input id="mpZone" type="text" maxlength="120" required>
+                </div>
+                <div class="field">
+                  <label for="mpPlan">Gói theo dõi cảnh báo</label>
+                  <select id="mpPlan">
+                    <option value="co-ban">Cơ bản — Hộ gia đình</option>
+                    <option value="nang-cao">Nâng cao — Khu vực trũng / ven sông</option>
+                    <option value="tinh-nguyen-vien">Tình nguyện viên cộng đồng</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mpTerrain">Địa hình khu vực sinh sống</label>
+                  <select id="mpTerrain">
+                    <option value="2">Bằng phẳng (W = 2)</option>
+                    <option value="4">Dốc nhẹ (W = 4)</option>
+                    <option value="7">Dốc trung bình (W = 7)</option>
+                    <option value="9">Dốc đứng (W = 9)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mpGoal">Mục tiêu an toàn ưu tiên</label>
+                  <input id="mpGoal" type="text" maxlength="120" placeholder="Ví dụ: Sơ tán kịp thời khi R >= 7">
+                </div>
+                <div class="field">
+                  <label for="mpWindow">Khung giờ theo dõi ưu tiên</label>
+                  <input id="mpWindow" type="text" maxlength="80" placeholder="Ví dụ: 18:00 - 06:00 &amp; khi mưa lớn">
+                </div>
+                <div class="field">
+                  <label for="mpHousehold">Số nhân khẩu trong hộ</label>
+                  <input id="mpHousehold" type="number" min="1" max="50" value="4">
+                </div>
+                <div class="field field-full">
+                  <label for="mpNotes">Ghi chú điểm sơ tán &amp; liên hệ khẩn cấp</label>
+                  <textarea id="mpNotes" rows="3" maxlength="500" placeholder="Ví dụ: Điểm tránh trú gần nhất là Trường THPT Anh Sơn I; nhà có người lớn tuổi cần hỗ trợ di chuyển..."></textarea>
+                </div>
+                <div class="field-full">
+                  <p class="inline-alert" id="memberProfileMsg" role="status" aria-live="polite" hidden></p>
+                </div>
+                <div class="field-full">
+                  <button type="submit" class="btn btn-primary" id="mpSaveBtn"><svg aria-hidden="true"><use href="#i-check"></use></svg>Lưu hồ sơ</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Báo cáo của tôi</h3>
+              </div>
+              <a class="btn btn-outline btn-xs" href="#/report">Báo cáo mới</a>
+            </div>
+            <div class="card-body">
+              <div id="myContributionsList" class="live-feed-list"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: QUẢN TRỊ ================= -->
+  <section class="tab-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" tabindex="-1" hidden>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Quản trị &amp; chất lượng dữ liệu</p>
+          <h2>Kiểm duyệt &amp; quản lý dữ liệu</h2>
+          <p class="lead">Chỉ dành cho tài khoản quản trị.</p>
+        </div>
+        <div class="head-actions no-print">
+          <span class="pill" id="adminStatusPill"><svg aria-hidden="true"><use href="#i-lock"></use></svg>Chưa đăng nhập</span>
+        </div>
+      </div>
+
+      <div class="admin-gate" id="adminGate">
+        <div class="gate-card card">
+          <span class="gate-ico" aria-hidden="true"><svg><use href="#i-lock"></use></svg></span>
+          <h3>Chỉ dành cho Quản trị viên</h3>
+          <p>Hãy đăng nhập bằng tài khoản quản trị đã được cấp quyền.</p>
+          <a class="btn btn-primary btn-block" href="#/account"><svg aria-hidden="true"><use href="#i-unlock"></use></svg>Đi tới trang Tài khoản</a>
+          <div class="gate-db" id="gateDbInfo"><svg aria-hidden="true"><use href="#i-database"></use></svg><span>Đang kiểm tra Cloud Firestore…</span></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="adminPanel" hidden>
+        <div class="stat-strip admin-stats">
+          <article class="stat-card watch"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span><div><b id="adminStatPending">0</b><span>Chờ xác thực</span></div></article>
+          <article class="stat-card safe"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-check-circle"></use></svg></span><div><b id="adminStatVerified">0</b><span>Đã xác thực</span></div></article>
+          <article class="stat-card danger"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-x"></use></svg></span><div><b id="adminStatRejected">0</b><span>Đã từ chối</span></div></article>
+          <article class="stat-card"><span class="stat-ico"><svg aria-hidden="true"><use href="#i-camera"></use></svg></span><div><b id="adminStatPhotos">0</b><span>Báo cáo có ảnh</span></div></article>
+        </div>
+
+        <div class="admin-grid">
+          <section class="card moderation-card" aria-labelledby="moderationTitle">
+            <div class="card-head">
+              <div><h3 id="moderationTitle">Hàng đợi kiểm duyệt</h3><p class="card-sub">Cập nhật tức thì</p></div>
+              <div class="head-actions">
+                <button class="btn btn-outline btn-xs" id="verifyAllBtn" type="button"><svg aria-hidden="true"><use href="#i-check"></use></svg>Xác thực tất cả</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="pendingList" class="pending-list"></div>
+            </div>
+          </section>
+
+          <aside class="admin-side">
+            <section class="card audit-card" aria-labelledby="auditTitle">
+              <div class="card-head"><div><h3 id="auditTitle">Nhật ký thao tác</h3><p class="card-sub">10 thao tác gần nhất</p></div></div>
+              <div class="card-body" id="adminAuditList"></div>
+            </section>
+
+            <section class="card db-health" aria-labelledby="dbHealthTitle">
+              <div class="card-head"><div><h3 id="dbHealthTitle">Trạng thái Cloud Firestore</h3><p class="card-sub">Realtime listener + App Check</p></div><span class="pill" id="dbModePill">—</span></div>
+              <div class="card-body">
+                <div class="db-grid">
+                  <div><span>Project ID</span><b id="dbName">—</b></div>
+                  <div><span>Cơ sở dữ liệu</span><b id="dbMode">Cloud Firestore</b></div>
+                  <div><span>Báo cáo</span><b id="dbReports">0</b></div>
+                  <div><span>Có ảnh</span><b id="dbPhotos">0</b></div>
+                  <div><span>Tin trực tiếp</span><b id="dbBytes">0</b></div>
+                  <div><span>Bảo mật</span><b id="dbPersist">—</b></div>
+                </div>
+                <div class="db-note">Dữ liệu được lưu trữ tập trung trên Cloud Firestore, đồng bộ đa thiết bị và bảo vệ bởi Security Rules.</div>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <div class="admin-grid admin-publish">
+          <section class="card" aria-labelledby="annTitle">
+            <div class="card-head"><div><h3 id="annTitle">Đăng thông tin nóng</h3><p class="card-sub">Hiện ở đầu Bảng tin cho mọi người</p></div></div>
+            <form class="card-body admin-form" id="annForm">
+              <div class="field"><label for="annTitleInput">Tiêu đề</label><input id="annTitleInput" type="text" maxlength="120" required placeholder="Ví dụ: Sơ tán khẩn cấp các hộ ven sông xóm 3"></div>
+              <div class="field"><label for="annBody">Nội dung</label><textarea id="annBody" rows="3" maxlength="1200" required placeholder="Nội dung chi tiết, thời gian, địa điểm, số liên hệ…"></textarea></div>
+              <div class="admin-form-row">
+                <div class="field"><label for="annLevel">Mức độ</label><select id="annLevel"><option value="info">Thông tin</option><option value="watch">Cảnh báo</option><option value="danger">Khẩn cấp</option></select></div>
+                <div class="field"><label for="annHours">Hiển thị trong</label><select id="annHours"><option value="6">6 giờ</option><option value="24" selected>24 giờ</option><option value="72">3 ngày</option><option value="168">7 ngày</option></select></div>
+                <label class="switch-row"><input type="checkbox" id="annPinned"><span class="switch" aria-hidden="true"></span><span>Ghim lên đầu</span></label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm"><svg aria-hidden="true"><use href="#i-send"></use></svg>Đăng thông tin</button>
+              <div id="annAdminList" class="admin-mini-list"></div>
+            </form>
+          </section>
+          <section class="card" aria-labelledby="hydroAdminTitle">
+            <div class="card-head"><div><h3 id="hydroAdminTitle">Cập nhật thông báo thủy văn / xả lũ</h3><p class="card-sub">Nhập từ thông báo chính thức (Thủy điện Bản Vẽ, Đài KTTV)</p></div></div>
+            <form class="card-body admin-form" id="hydroForm">
+              <div class="admin-form-row">
+                <div class="field"><label for="hySource">Nguồn</label><select id="hySource"><option value="banve">Thủy điện Bản Vẽ</option><option value="kttv">Đài KTTV Nghệ An / Bắc Trung Bộ</option><option value="nchmf">TT Dự báo KTTV Quốc gia</option><option value="khac">Khác</option></select></div>
+                <div class="field"><label for="hyLevel">Mức độ</label><select id="hyLevel"><option value="info">Thông tin</option><option value="watch">Cảnh báo</option><option value="danger">Khẩn cấp</option></select></div>
+              </div>
+              <div class="field"><label for="hyTitle">Tiêu đề</label><input id="hyTitle" type="text" maxlength="140" required placeholder="Ví dụ: Thông báo vận hành xả lũ hồ Bản Vẽ lúc 14h"></div>
+              <div class="admin-form-row">
+                <div class="field"><label for="hyWater">Mực nước hồ (m)</label><input id="hyWater" type="text" inputmode="decimal" placeholder="Ví dụ: 197,5"></div>
+                <div class="field"><label for="hyInflow">Lưu lượng về (m³/s)</label><input id="hyInflow" type="text" inputmode="decimal" placeholder="Ví dụ: 1250"></div>
+                <div class="field"><label for="hyOutflow">Lưu lượng xả (m³/s)</label><input id="hyOutflow" type="text" inputmode="decimal" placeholder="Ví dụ: 900"></div>
+              </div>
+              <div class="field"><label for="hyBody">Nội dung</label><textarea id="hyBody" rows="3" maxlength="1500" placeholder="Thời gian bắt đầu xả, số cửa xả, khuyến cáo vùng hạ du…"></textarea></div>
+              <div class="field"><label for="hyUrl">Đường dẫn văn bản gốc (nếu có)</label><input id="hyUrl" type="url" maxlength="300" placeholder="https://…"></div>
+              <button type="submit" class="btn btn-primary btn-sm"><svg aria-hidden="true"><use href="#i-dam"></use></svg>Đăng thông báo</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="card data-tools" aria-labelledby="dataToolsTitle">
+          <div class="card-head">
+            <div><h3 id="dataToolsTitle">Công cụ dữ liệu</h3><p class="card-sub">Xuất báo cáo, tạo dữ liệu mẫu demo và làm mới dự báo</p></div>
+            <span class="pill"><svg aria-hidden="true"><use href="#i-database"></use></svg>Cloud Firestore</span>
+          </div>
+          <div class="card-body">
+            <div class="tool-grid">
+              <div class="tool-group">
+                <h4><svg aria-hidden="true"><use href="#i-download"></use></svg>Sao lưu &amp; Xuất</h4>
+                <button class="btn btn-outline btn-sm" type="button" id="exportJson"><svg aria-hidden="true"><use href="#i-download"></use></svg>Xuất JSON</button>
+                <button class="btn btn-outline btn-sm" type="button" id="exportCsv"><svg aria-hidden="true"><use href="#i-download"></use></svg>Xuất CSV (Excel)</button>
+              </div>
+              <div class="tool-group">
+                <h4><svg aria-hidden="true"><use href="#i-refresh"></use></svg>Dữ liệu Demo</h4>
+                <button class="btn btn-outline btn-sm" type="button" id="seedDemo"><svg aria-hidden="true"><use href="#i-refresh"></use></svg>Nạp 9 báo cáo mẫu</button>
+                <button class="btn btn-outline btn-sm" type="button" id="clearDemo"><svg aria-hidden="true"><use href="#i-trash"></use></svg>Xóa dữ liệu mẫu của tôi</button>
+              </div>
+              <div class="tool-group">
+                <h4><svg aria-hidden="true"><use href="#i-server"></use></svg>Thời tiết</h4>
+                <button class="btn btn-outline btn-sm" type="button" id="refreshWeatherCache"><svg aria-hidden="true"><use href="#i-rain"></use></svg>Làm mới Open-Meteo</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: PHƯƠNG PHÁP ================= -->
+  <section class="tab-panel" id="panel-method" role="tabpanel" aria-labelledby="tab-method" tabindex="-1" hidden>
+    <div class="page">
+      <nav class="subnav no-print" aria-label="Mục con">
+        <a class="subnav-link" href="#/guide"><svg aria-hidden="true"><use href="#i-help"></use></svg>Hướng dẫn sử dụng</a>
+        <a class="subnav-link is-active" href="#/method" aria-current="page"><svg aria-hidden="true"><use href="#i-book"></use></svg>Phương pháp &amp; công thức</a>
+      </nav>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Cơ sở khoa học</p>
+          <h2>Phương pháp xây dựng chỉ số rủi ro</h2>
+          <p class="lead">Mô hình 2 tính riêng nguy cơ <b>ngập lụt</b> và <b>sạt lở</b> theo dạng “mức kích hoạt × mức nhạy cảm của địa điểm”, rồi lấy giá trị lớn hơn làm chỉ số R. Công thức, ngưỡng, bảng so sánh với mô hình cũ và hạn chế đều được công khai để người dùng kiểm chứng.</p>
+        </div>
+        
+      </div>
+
+      <div class="method-grid">
+        <article class="doc-card card">
+          <h3><span class="mnum">01</span>Mục tiêu nghiên cứu</h3>
+          <div class="prose">
+            <p>Xây dựng một công cụ miễn phí, dễ tiếp cận giúp người dân và chính quyền địa phương <b>nhận biết sớm</b> nguy cơ ngập lụt, sạt lở tại Anh Sơn; đồng thời tạo kênh phản ánh hiện trường có kiểm duyệt để bổ sung cho dữ liệu khí tượng.</p>
+            <ul>
+              <li>Tổng hợp dữ liệu mưa dự báo, địa hình và cộng đồng thành một chỉ số dễ hiểu.</li>
+              <li>Trực quan hóa nguy cơ trên bản đồ, kèm khuyến nghị hành động theo cấp độ.</li>
+              <li>Thử nghiệm quy trình tiếp nhận — kiểm duyệt báo cáo nhằm giảm tin giả.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="doc-card card">
+          <h3><span class="mnum">02</span>Phạm vi &amp; đối tượng</h3>
+          <div class="prose">
+            <p><b>Không gian:</b> khu vực Anh Sơn, tỉnh Nghệ An, lấy trạm tham chiếu tại tọa độ 18,9325°B — 105,0764°Đ. Hệ thống đánh giá ở quy mô điểm/cụm dân cư, không phải bản đồ ngập chi tiết từng thửa đất.</p>
+            <p><b>Đối tượng sử dụng:</b> người dân, học sinh, giáo viên, tình nguyện viên và cán bộ thôn/xã. <b>Thời gian:</b> mùa mưa lũ, cập nhật dự báo 24 giờ tới.</p>
+            <p class="muted">Sản phẩm phục vụ mục đích học tập, nghiên cứu và truyền thông cộng đồng.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="doc-card card flow-card">
+        <h3><span class="mnum">03</span>Luồng dữ liệu của hệ thống</h3>
+        <div class="flow">
+          <div class="flow-step"><span class="fs-n">Nguồn 1</span><span class="fs-icon"><svg aria-hidden="true"><use href="#i-rain"></use></svg></span><h4>Mưa theo giờ</h4><p>Open-Meteo: 72 giờ đã qua và 24 giờ tới, lấy riêng cho từng khu vực của xã.</p></div>
+          <div class="flow-arrow" aria-hidden="true"><svg><use href="#i-arrow-right"></use></svg></div>
+          <div class="flow-step"><span class="fs-n">Nguồn 2</span><span class="fs-icon"><svg aria-hidden="true"><use href="#i-mountain"></use></svg></span><h4>Địa hình (DEM)</h4><p>Độ cao Copernicus 90 m: tính độ dốc và độ trũng so với xung quanh trong bán kính 1,5 km.</p></div>
+          <div class="flow-arrow" aria-hidden="true"><svg><use href="#i-arrow-right"></use></svg></div>
+          <div class="flow-step"><span class="fs-n">Nguồn 3</span><span class="fs-icon"><svg aria-hidden="true"><use href="#i-wave"></use></svg></span><h4>Sông &amp; xả lũ</h4><p>Lưu lượng sông Lam dự báo (GloFAS) và thông báo xả lũ hồ Bản Vẽ do quản trị viên nhập.</p></div>
+          <div class="flow-arrow" aria-hidden="true"><svg><use href="#i-arrow-right"></use></svg></div>
+          <div class="flow-step"><span class="fs-n">Nguồn 4</span><span class="fs-icon"><svg aria-hidden="true"><use href="#i-users"></use></svg></span><h4>Cộng đồng</h4><p>Báo cáo đã xác thực trong 24 giờ, tính theo khoảng cách tới khu vực (bán kính 3 km).</p></div>
+          <div class="flow-out"><svg aria-hidden="true"><use href="#i-warning"></use></svg><span><b>Đầu ra:</b> R<sub>ngập</sub>, R<sub>sạt</sub>, chỉ số chung R = max của hai giá trị, hiện tượng chiếm ưu thế, cấp cảnh báo màu và khuyến nghị hành động cho từng khu vực.</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <h3>Công thức mô hình 2</h3>
+        <div class="formula">
+          <span>R<sub>ngập</sub></span><span class="op">=</span>
+          <span class="term t-rain">T<sub>ngập</sub></span><span class="op">×</span>
+          <span class="term t-terrain">(0,4 + 0,6 · S<sub>trũng</sub>/10)</span><span class="op">+</span>
+          <span class="term t-comm">C<sub>ngập</sub></span>
+        </div>
+        <div class="formula">
+          <span>R<sub>sạt</sub></span><span class="op">=</span>
+          <span class="term t-rain">T<sub>sạt</sub></span><span class="op">×</span>
+          <span class="term t-terrain">(0,3 + 0,7 · S<sub>dốc</sub>/10)</span><span class="op">+</span>
+          <span class="term t-comm">C<sub>sạt</sub></span>
+        </div>
+        <div class="formula"><span>R</span><span class="op">=</span><span class="term">max(R<sub>ngập</sub>; R<sub>sạt</sub>)</span></div>
+        <div class="formula-vars">
+          <div class="fv"><span class="dot rain"></span><div><b>T — mức kích hoạt (0–10)</b>Mưa 24 giờ, mưa tích lũy 72 giờ, cường độ giờ, ngưỡng Caine; với ngập còn có nước sông và xả lũ.</div></div>
+          <div class="fv"><span class="dot terrain"></span><div><b>S — mức nhạy cảm (0–10)</b>Ngập: độ trũng so với xung quanh. Sạt lở: độ dốc. Không mưa thì R = 0 dù địa hình xấu.</div></div>
+          <div class="fv"><span class="dot comm"></span><div><b>C — điểm cộng đồng (0–3)</b>Báo cáo đã xác thực cùng loại hiện tượng, gần và mới thì nặng hơn. Không có báo cáo thì C = 0.</div></div>
+        </div>
+        <p class="prose small">Hằng số 0,4 và 0,3 là phần rủi ro vẫn còn ở nơi ít nhạy cảm (nơi cao vẫn có thể ngập cục bộ; nơi bằng phẳng hiếm khi sạt). R làm tròn 1 chữ số thập phân. Cùng công thức chạy trên web và widget Android, được kiểm thử bằng chung một bộ 60 trường hợp.</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="doc-card card">
+          <h3><span class="mnum">04</span>Mức kích hoạt T</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Thành phần</th><th>Quy đổi về 0–10</th></tr></thead>
+              <tbody>
+                <tr><td>Mưa 24 giờ (qua hoặc tới, lấy lớn hơn)</td><td>P24 ÷ 150 mm × 10</td></tr>
+                <tr><td>Mưa tích lũy 72 giờ (48 giờ qua + 24 giờ tới)</td><td>Ngập: P72 ÷ 300 mm × 10 · Sạt: P72 ÷ 250 mm × 10</td></tr>
+                <tr><td>Cường độ giờ lớn nhất <span class="sym">I<sub>max</sub></span></td><td>0 → 0; &lt;5 → 2; 5–&lt;15 → 4; 15–&lt;30 → 6; 30–&lt;50 → 8; ≥50 → 10</td></tr>
+                <tr><td>Ngưỡng Caine (chỉ sạt lở)</td><td>I = 14,82·D<sup>−0,39</sup> mm/h; chạm ngưỡng → 6, vượt 1,7 lần → 10</td></tr>
+                <tr><td>Sông Lam (chỉ ngập, khu ven sông)</td><td>(Q đỉnh / Q trung bình − 1) ÷ 2 × 10; xả lũ Bản Vẽ: theo dõi ≥ 6, khẩn cấp ≥ 9</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose small">T của mỗi hiện tượng là <b>giá trị lớn nhất</b> các thành phần, để không bỏ sót mưa ngắn rất to, mưa kéo dài nhiều ngày hay lũ từ thượng nguồn.</p>
+        </article>
+        <article class="doc-card card">
+          <h3><span class="mnum">05</span>Mức nhạy cảm S &amp; điểm cộng đồng C</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Độ trũng (m)</th><th class="num">S<sub>trũng</sub></th><th>Độ dốc</th><th class="num">S<sub>dốc</sub></th></tr></thead>
+              <tbody>
+                <tr><td>&lt; 3</td><td class="num">10</td><td>&lt; 5°</td><td class="num">1</td></tr>
+                <tr><td>3–6</td><td class="num">8</td><td>5–10°</td><td class="num">3</td></tr>
+                <tr><td>6–10</td><td class="num">6</td><td>10–15°</td><td class="num">5</td></tr>
+                <tr><td>10–20</td><td class="num">4</td><td>15–25°</td><td class="num">7</td></tr>
+                <tr><td>20–40</td><td class="num">2</td><td>25–35°</td><td class="num">9</td></tr>
+                <tr><td>≥ 40</td><td class="num">1</td><td>≥ 35°</td><td class="num">10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose small" style="margin-top:10px"><p>Độ dốc và độ trũng lấy tự động từ mô hình số độ cao (13 điểm quanh mỗi khu vực). Khi chưa tải được, dùng lớp địa hình người dùng chọn (bằng phẳng, dốc nhẹ, dốc trung bình, dốc đứng).</p>
+          <p><b>C = min(3; 1,5 × Σ trọng số)</b>, trọng số mỗi báo cáo = 0,5<sup>d/1,5 km</sup> × (1 − tuổi/24 giờ), chỉ tính báo cáo <b>đã xác thực</b>, cùng loại hiện tượng, trong bán kính 3 km. Báo cáo dùng tọa độ mặc định (không có GPS) không được tính.</p></div>
+        </article>
+      </div>
+
+      <div class="method-grid">
+        <article class="doc-card card">
+          <h3><span class="mnum">06</span>So sánh mô hình 1 và mô hình 2</h3>
+          <div class="prose small"><p>Cùng kịch bản mưa, cùng không có báo cáo cộng đồng. Mô hình 1: R = 0,40·W<sub>mưa</sub> + 0,35·W<sub>địa hình</sub> + 0,25·W<sub>cộng đồng</sub> (điểm nền cộng đồng 2).</p></div>
+          <div class="table-wrap" id="methodCompare"></div>
+          <p class="prose small">Điểm sửa chính: trời khô thì R = 0 (mô hình 1 vẫn ra 1–4 vì điểm địa hình và điểm nền cộng đồng); mưa cực đoan ở vùng trũng ven sông giờ là <b>Nguy hiểm</b> (mô hình 1 chấm thấp vì vùng bằng phẳng có W<sub>địa hình</sub> nhỏ).</p>
+        </article>
+        <article class="doc-card card">
+          <h3><span class="mnum">07</span>Phân tích độ nhạy (±20%)</h3>
+          <div class="prose small"><p>Thay từng tham số ±20% và xem R thay đổi bao nhiêu ở kịch bản tham chiếu: mưa 100 mm/24 giờ, đỉnh 20 mm/h, 60 mm trong 48 giờ trước; khu dốc trung bình (S<sub>trũng</sub> 3, S<sub>dốc</sub> 7) và khu trũng ven sông (S<sub>trũng</sub> 9, S<sub>dốc</sub> 1).</p></div>
+          <div class="table-wrap" id="methodSensitivity"></div>
+          <p class="prose small">Tham số làm R thay đổi nhiều nhất cần được ưu tiên hiệu chỉnh khi có số liệu thiệt hại thực tế của nhiều mùa mưa.</p>
+        </article>
+      </div>
+
+      <div class="method-grid">
+        <article class="doc-card card">
+          <h3><span class="mnum">08</span>Phân loại &amp; khuyến nghị hành động</h3>
+          <div class="level-cards">
+            <div class="level-card safe"><b>AN TOÀN · R &lt; 4</b><span>Theo dõi diễn biến mưa; giữ khoảng cách với sông suối, khe núi; kiểm tra nhà cửa, chuẩn bị phương án liên lạc.</span></div>
+            <div class="level-card watch"><b>CẢNH BÁO · 4 ≤ R &lt; 7</b><span>Hạn chế đi qua vùng trũng, bờ sông, chân dốc; chuẩn bị túi sơ tán, pin dự phòng; theo dõi bản tin địa phương.</span></div>
+            <div class="level-card danger"><b>NGUY HIỂM · R ≥ 7</b><span>Chủ động sơ tán người và tài sản đến nơi cao ráo; không qua sông suối; liên hệ chính quyền và hỗ trợ người yếu thế.</span></div>
+          </div>
+          <div class="callout info"><svg aria-hidden="true"><use href="#i-info"></use></svg><span>Cấp độ do hệ thống tính là <b>khuyến nghị tham khảo</b>. Khi có chỉ đạo của chính quyền hoặc cảnh báo chính thức, người dân phải tuân theo cảnh báo đó.</span></div>
+          <div class="callout warn"><svg aria-hidden="true"><use href="#i-alert-circle"></use></svg><span>Khi không tải được dữ liệu mưa (mất mạng), hệ thống hiện <b>“Chưa có dữ liệu”</b> màu xám thay vì tính R từ số liệu mẫu.</span></div>
+        </article>
+      </div>
+
+      <div class="method-grid">
+        <article class="doc-card card">
+          <h3><span class="mnum">09</span>Quy trình kiểm duyệt hai bước</h3>
+          <div class="prose">
+            <ol>
+              <li><b>Người dân gửi báo cáo:</b> vị trí, loại sự cố, mức độ, độ dốc, mô tả và ảnh (nếu có). Báo cáo vào trạng thái <b>Chờ xác thực</b>.</li>
+              <li><b>Quản trị viên kiểm tra:</b> đối chiếu vị trí, mô tả, ảnh, mức trùng lặp; xác thực hoặc từ chối kèm lý do.</li>
+              <li><b>Cập nhật chỉ số:</b> chỉ báo cáo đã xác thực trong 24 giờ mới cộng điểm C cho khu vực trong bán kính 3 km. Báo cáo bị từ chối vẫn được lưu để tra cứu nhưng không hiển thị trên bản đồ.</li>
+            </ol>
+          </div>
+          <div class="callout warn"><svg aria-hidden="true"><use href="#i-shield"></use></svg><span><b>Giảm tin giả:</b> kiểm duyệt + cửa sổ thời gian + chỉ tính một lần cho mỗi báo cáo giúp hạn chế việc thổi phồng rủi ro.</span></div>
+        </article>
+        <article class="doc-card card">
+          <h3><span class="mnum">10</span>Hạn chế &amp; cách giảm thiểu</h3>
+          <div class="prose">
+            <ul>
+              <li><b>Mưa là dự báo, không phải quan trắc thực:</b> có sai số không gian/thời gian. Giảm thiểu bằng cách hiển thị nguồn, thời điểm cập nhật và cho phép tải lại.</li>
+              <li><b>DEM 90 m còn thô:</b> không thấy taluy đường, mái nhà sát sườn đồi. Giảm thiểu: người dùng vẫn chọn được lớp địa hình khi báo cáo, khảo sát thực địa bổ sung.</li>
+              <li><b>Báo cáo cộng đồng có thể trùng lặp/thiên lệch:</b> kiểm duyệt hai bước, cảnh báo trùng lặp và chỉ tính báo cáo đã xác thực trong 24h.</li>
+              <li><b>Tham số mô hình từ tài liệu và nhóm nghiên cứu:</b> ngưỡng Caine là ngưỡng toàn cầu; cần hiệu chỉnh cho Nghệ An. Bảng độ nhạy ở mục 07 chỉ ra tham số cần ưu tiên.</li>
+              <li><b>Chưa kiểm chứng đủ với thiệt hại thực tế:</b> kịch bản scripts/backtest.ts tính ma trận nhầm lẫn và đường ROC trên mưa lịch sử với danh sách sự kiện; cần bổ sung sự kiện đã xảy ra ở Anh Sơn qua nhiều mùa mưa.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="method-grid">
+        <article class="doc-card card">
+          <h3><span class="mnum">11</span>Nguồn dữ liệu &amp; giấy phép</h3>
+          <div class="prose">
+            <ul>
+              <li><b>Bản đồ thời tiết:</b> <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy.com</a> — nhúng iframe chính thức, không dùng API key.</li>
+              <li><b>Dự báo mưa:</b> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> — giấy phép CC BY 4.0, miễn phí, không cần API key.</li>
+              <li><b>Bản đồ nền:</b> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL); nền địa hình <a href="https://opentopomap.org/" target="_blank" rel="noopener">OpenTopoMap</a> (CC BY-SA); ảnh vệ tinh Esri.</li>
+              <li><b>Thư viện bản đồ:</b> Leaflet 1.9.4 (BSD-2-Clause).</li>
+              <li><b>Phông chữ:</b> Be Vietnam Pro (SIL Open Font License).</li>
+              <li><b>Lưu trữ &amp; xác thực:</b> Firebase Authentication, Cloud Firestore (Google).</li>
+              <li><b>Tìm địa danh:</b> <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a> và <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> (dữ liệu OpenStreetMap, ODbL); Google Maps Platform nếu được cấu hình khóa.</li>
+              <li><b>Tìm đường:</b> <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> (dữ liệu OpenStreetMap) hoặc Google Directions; điểm nguy hiểm trên tuyến do SafeMap tự chấm.</li>
+              <li><b>Trợ lý AI:</b> gọi qua máy chủ riêng của dự án (Claude, ChatGPT hoặc Gemini tùy khóa đặt trên máy chủ). Khóa API chỉ nằm trên máy chủ, không bao giờ nằm trong trình duyệt hay ứng dụng.</li>
+              <li><b>Dữ liệu khảo sát &amp; báo cáo:</b> do nhóm nghiên cứu và cộng đồng cung cấp; dữ liệu mẫu được đánh dấu rõ trong giao diện.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="doc-card card">
+          <h3><span class="mnum">12</span>Hướng phát triển</h3>
+          <div class="prose">
+            <ul>
+              <li>Dùng DEM độ phân giải cao hơn (≤ 30 m) và bản đồ hiện trạng sạt lở của tỉnh.</li>
+              <li>Bổ sung lượng mưa quan trắc thực tế từ trạm đo mưa tự động của tỉnh.</li>
+              <li>Nối thông báo xả lũ Bản Vẽ tự động khi có nguồn dữ liệu mở.</li>
+              <li>Gửi thông báo đẩy (FCM) khi chỉ số R chuyển sang mức Nguy hiểm.</li>
+              <li>Đánh giá độ chính xác với dữ liệu thiệt hại lịch sử và khảo sát người dùng.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: THÊM (điện thoại) ================= -->
+  <section class="tab-panel" id="panel-more" role="tabpanel" aria-label="Thêm" tabindex="-1" hidden>
+    <div class="page more-page">
+      <a class="more-profile" href="#/account" id="moreProfile">
+        <span class="mp-avatar" id="moreAvatar"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>
+        <span class="mp-text"><b id="moreName">Đăng nhập</b><small id="moreSub">Để gửi báo cáo, đăng bài và lưu hồ sơ an toàn</small></span>
+        <svg class="mp-go" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      </a>
+
+      <h2 class="more-h">Theo dõi</h2>
+      <div class="more-grid">
+        <a class="more-tile" href="#/forecast"><span class="mt-ico t-blue"><svg aria-hidden="true"><use href="#i-chart"></use></svg></span><b>Dự báo &amp; rủi ro</b><small>Chỉ số R, mưa 24 giờ</small></a>
+        <a class="more-tile" href="#/reports"><span class="mt-ico t-orange"><svg aria-hidden="true"><use href="#i-list"></use></svg></span><b>Danh sách báo cáo</b><small id="moreReportsSub">Báo cáo của cộng đồng</small></a>
+        <a class="more-tile" href="#/community"><span class="mt-ico t-green"><svg aria-hidden="true"><use href="#i-chat"></use></svg></span><b>Cộng đồng</b><small>Bài viết, ảnh, video</small></a>
+        <a class="more-tile" href="#/overview?tab=live"><span class="mt-ico t-red"><svg aria-hidden="true"><use href="#i-feed"></use></svg></span><b>Tin hiện trường</b><small>Phát tin trực tiếp</small></a>
+        <a class="more-tile" href="#/overview?tab=hydro"><span class="mt-ico t-blue"><svg aria-hidden="true"><use href="#i-dam"></use></svg></span><b>Thủy văn &amp; xả lũ</b><small>Bản Vẽ, sông Lam</small></a>
+        <a class="more-tile" href="#/overview?tab=rain"><span class="mt-ico t-teal"><svg aria-hidden="true"><use href="#i-rain"></use></svg></span><b>Mưa theo khu vực</b><small>7 khu vực của xã</small></a>
+        <a class="more-tile" href="#/overview?tab=flood"><span class="mt-ico t-teal"><svg aria-hidden="true"><use href="#i-road"></use></svg></span><b>Đường ngập</b><small>Khi nước sông dâng</small></a>
+        <a class="more-tile is-admin" href="#/admin" id="moreAdmin" hidden><span class="mt-ico t-dark"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span><b>Quản trị</b><small>Duyệt báo cáo</small></a>
+      </div>
+
+      <h2 class="more-h">Gọi khẩn cấp</h2>
+      <div class="more-calls">
+        <a href="tel:112"><b>112</b><span>Cứu nạn</span></a>
+        <a href="tel:114"><b>114</b><span>Cứu hỏa</span></a>
+        <a href="tel:115"><b>115</b><span>Cấp cứu</span></a>
+        <a href="tel:113"><b>113</b><span>Công an</span></a>
+      </div>
+
+      <h2 class="more-h">Tài liệu &amp; cài đặt</h2>
+      <div class="more-list">
+        <a href="#/guide"><svg aria-hidden="true"><use href="#i-help"></use></svg><span>Hướng dẫn sử dụng</span><svg class="go" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+        <a href="#/method"><svg aria-hidden="true"><use href="#i-book"></use></svg><span>Phương pháp tính chỉ số R</span><svg class="go" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+        <button type="button" id="moreLargeText" role="switch" aria-checked="false"><svg aria-hidden="true"><use href="#i-eye"></use></svg><span>Chữ lớn, tương phản cao</span><i class="sw" aria-hidden="true"></i></button>
+      </div>
+      <p class="more-ver" id="moreVersion">Anh Sơn SafeMap</p>
+    </div>
+  </section>
+
+  <!-- ================= TRANG: HƯỚNG DẪN ================= -->
+  <section class="tab-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="-1" hidden>
+    <div class="page">
+      <nav class="subnav no-print" aria-label="Mục con">
+        <a class="subnav-link is-active" href="#/guide" aria-current="page"><svg aria-hidden="true"><use href="#i-help"></use></svg>Hướng dẫn sử dụng</a>
+        <a class="subnav-link" href="#/method"><svg aria-hidden="true"><use href="#i-book"></use></svg>Phương pháp &amp; công thức</a>
+      </nav>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Sử dụng &amp; an toàn</p>
+          <h2>Hướng dẫn sử dụng nhanh</h2>
+          <p class="lead">Quy trình được thiết kế để học sinh, người dân có thể dùng trên điện thoại trong điều kiện mưa lũ, kể cả khi mạng yếu. Mỗi chức năng nằm ở một trang riêng để tránh nhầm lẫn.</p>
+        </div>
+        <div class="head-actions no-print"><a class="btn btn-primary btn-sm" href="#/report"><svg aria-hidden="true"><use href="#i-plus"></use></svg>Bắt đầu báo cáo</a></div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card"><span class="sn">1</span><h3>Chọn vị trí</h3><p>Bấm <b>Lấy vị trí GPS</b>, bấm trên bản đồ nhỏ trong trang Gửi báo cáo, hoặc chọn trên bản đồ lớn rồi bấm <b>Dùng vị trí này</b>.</p></div>
+        <div class="step-card"><span class="sn">2</span><h3>Mô tả sự cố</h3><p>Chọn loại sự cố, mức độ và độ dốc. Ghi rõ mốc nhận diện như “cầu tràn xóm 5”, “cổng trường” để người khác tìm thấy.</p></div>
+        <div class="step-card"><span class="sn">3</span><h3>Gửi &amp; chờ duyệt</h3><p>Báo cáo vào trạng thái <b>Chờ xác thực</b>. Quản trị viên kiểm tra vị trí, ảnh và nội dung trước khi đưa vào chỉ số.</p></div>
+        <div class="step-card"><span class="sn">4</span><h3>Theo dõi bản đồ</h3><p>Báo cáo đã xác thực xuất hiện trên bản đồ và làm tăng <span class="sym">W<sub>cộng đồng</sub></span> trong 24 giờ. Bạn có thể xem lại trong trang Báo cáo.</p></div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="doc-card card">
+          <h3>Đọc màu &amp; ký hiệu</h3>
+          <div class="legend-list">
+            <div class="legend-row"><span class="swatch safe"></span><div><b>Xanh — An toàn (R &lt; 4):</b> theo dõi, chuẩn bị phương án, không chủ quan.</div></div>
+            <div class="legend-row"><span class="swatch watch"></span><div><b>Vàng — Cảnh báo (4 ≤ R &lt; 7):</b> hạn chế đến vùng trũng, bờ sông, chân dốc; chuẩn bị sơ tán.</div></div>
+            <div class="legend-row"><span class="swatch danger"></span><div><b>Đỏ — Nguy hiểm (R ≥ 7):</b> chủ động sơ tán, không qua vùng nước chảy xiết, liên hệ chính quyền.</div></div>
+            <div class="legend-row"><span class="swatch station"></span><div><b>Trạm quan trắc:</b> điểm tham chiếu lấy dữ liệu mưa và tính chỉ số khu vực.</div></div>
+            <div class="legend-row"><span class="swatch shelter"></span><div><b>Điểm khảo sát / nơi an toàn:</b> trường học, trạm y tế, nhà văn hóa hoặc điểm nguy cơ đã khảo sát.</div></div>
+            <div class="legend-row"><span class="swatch pending"></span><div><b>Viền nét đứt:</b> báo cáo đang chờ xác thực — chưa được tính vào chỉ số cộng đồng.</div></div>
+          </div>
+        </div>
+
+        <div class="doc-card card">
+          <h3>Câu hỏi thường gặp</h3>
+          <div class="faq-list">
+            <details class="faq" open><summary>Vì sao điểm R thay đổi?<svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div class="faq-a">R phụ thuộc ba thành phần: lượng mưa dự báo 24 giờ, độ dốc địa hình được chọn và số báo cáo <b>đã xác thực</b> trong 24 giờ. Khi mưa lớn hơn, địa hình dốc hơn hoặc có thêm báo cáo được duyệt, R sẽ tăng.</div></details>
+            <details class="faq"><summary>Báo cáo của tôi khi nào được tính?<svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div class="faq-a">Sau khi quản trị viên bấm <b>Xác thực</b> và báo cáo còn trong cửa sổ 24 giờ. Báo cáo chờ duyệt vẫn hiển thị trên bản đồ nhưng không làm tăng <span class="sym">W<sub>cộng đồng</sub></span>.</div></details>
+            <details class="faq"><summary>GPS không hoạt động thì làm sao?<svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div class="faq-a">Bấm trực tiếp lên bản đồ lớn hoặc bản đồ nhỏ, hoặc nhập tay vĩ độ/kinh độ. Trình duyệt chỉ cho phép GPS khi trang chạy trên <b>HTTPS</b> hoặc <b>localhost</b>; khi mở tệp trực tiếp, hãy dùng bản đồ.</div></details>
+            <details class="faq"><summary>Dữ liệu của tôi được lưu ở đâu?<svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div class="faq-a">Báo cáo, ảnh nén, bảng tin, bài viết cộng đồng và hồ sơ an toàn được lưu trên máy chủ dữ liệu của Google (Firebase) và đồng bộ giữa các thiết bị. Số điện thoại người gửi lưu riêng, chỉ người gửi và quản trị viên đọc được. Hồ sơ an toàn chỉ chủ tài khoản đọc được. </div></details>
+            <details class="faq"><summary>Mất mạng thì trang có dùng được không?<svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div class="faq-a">Có, một phần. Sau lần mở đầu tiên, trang được lưu trên máy nên vẫn mở được khi mất sóng: hướng dẫn, túi sơ tán và danh bạ khẩn cấp luôn dùng được. Báo cáo gửi lúc mất mạng được giữ tạm và tự gửi khi có mạng trở lại (hãy giữ trang mở). Bản đồ nền, Windy, dự báo mưa và Trợ lý AI cần Internet; nếu không tải được dự báo, hệ thống dùng dữ liệu minh họa và gắn nhãn rõ ràng.</div></details>
+            <details class="faq"><summary>Màu đỏ có nghĩa là chắc chắn xảy ra thiên tai?<svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div class="faq-a">Không. R là <b>chỉ số rủi ro tương đối</b>, không phải xác suất tuyệt đối. Màu đỏ nghĩa là nên chủ động phòng tránh và theo dõi cảnh báo chính thức, không phải dự báo chắc chắn thiên tai sẽ xảy ra.</div></details>
+            <details class="faq"><summary>Phím tắt nào hữu ích?<svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div class="faq-a"><kbd>Alt</kbd> + <kbd>1…8</kbd> chuyển nhanh giữa các trang chính. <kbd>/</kbd> đưa con trỏ vào ô tìm kiếm báo cáo. <kbd>Esc</kbd> đóng hộp thoại. Trong biểu mẫu, <kbd>Ctrl</kbd> + <kbd>Enter</kbd> gửi báo cáo.</div></details>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="doc-card card checklist-card">
+          <div class="card-head" style="padding:0 0 12px;border:0">
+            <div><h3><svg aria-hidden="true" width="20" height="20"><use href="#i-checklist"></use></svg> Túi đồ sơ tán của gia đình</h3><p class="card-sub" id="kitHint">Đánh dấu những thứ đã chuẩn bị. Đăng nhập và lưu hồ sơ an toàn để giữ lại tiến độ.</p></div>
+            <span class="pill" id="kitProgress">0/10</span>
+          </div>
+          <div class="kit-bar"><span id="kitBar"></span></div>
+          <div class="kit-list" id="kitList"></div>
+        </div>
+        <section class="card emergency-card" aria-labelledby="emergencyTitle2">
+          <div class="card-head"><div><h3 id="emergencyTitle2">Số điện thoại khẩn cấp</h3><p class="card-sub">Bấm để gọi ngay trên điện thoại</p></div><span class="pill pill-danger"><svg aria-hidden="true"><use href="#i-phone"></use></svg>24/7</span></div>
+          <div class="card-body">
+            <div class="hotline-grid">
+              <a class="hotline" href="tel:113"><b>113</b><span>Công an</span></a>
+              <a class="hotline" href="tel:114"><b>114</b><span>Cứu hỏa, cứu nạn</span></a>
+              <a class="hotline" href="tel:115"><b>115</b><span>Cấp cứu y tế</span></a>
+              <a class="hotline" href="tel:112"><b>112</b><span>Tìm kiếm cứu nạn</span></a>
+            </div>
+            <p class="hint" style="margin-top:10px">Khi khẩn cấp, gọi điện trước rồi mới gửi báo cáo. Báo ngay cho trưởng thôn/xóm và chính quyền xã.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="safety-note"><svg aria-hidden="true"><use href="#i-warning"></use></svg><div><b>Ưu tiên an toàn bản thân.</b> Không đến gần bờ sông, chân dốc, dòng nước xiết hoặc khu vực đang sạt lở chỉ để chụp ảnh/gửi báo cáo. Khi khẩn cấp, hãy gọi <b>113</b> (công an), <b>114</b> (cứu hỏa, cứu nạn) hoặc <b>115</b> (cấp cứu), đồng thời thông báo cho chính quyền thôn/xã.</div></div>
+
+    </div>
+  </section>
+</main>
+
+<a class="sos-fab" href="tel:112" aria-label="Gọi khẩn cấp 112"><svg aria-hidden="true"><use href="#i-phone"></use></svg><span>SOS 112</span></a>
+<nav class="mnav" aria-label="Điều hướng chính">
+  <a class="mnav-item" href="#/overview" data-mnav="home"><svg aria-hidden="true"><use href="#i-house"></use></svg><span>Trang chủ</span></a>
+  <a class="mnav-item" href="#/map" data-mnav="map"><svg aria-hidden="true"><use href="#i-map"></use></svg><span>Bản đồ</span></a>
+  <a class="mnav-item mnav-main" href="#/report" data-mnav="report" aria-label="Gửi báo cáo sự cố"><span class="mnav-plus"><svg aria-hidden="true"><use href="#i-plus"></use></svg></span><span>Báo cáo</span><b class="mnav-badge" id="mnavPending" hidden>0</b></a>
+  <a class="mnav-item" href="#/assistant" data-mnav="assistant"><svg aria-hidden="true"><use href="#i-ai"></use></svg><span>Trợ lý</span></a>
+  <a class="mnav-item" href="#/more" data-mnav="more"><svg aria-hidden="true"><use href="#i-grid"></use></svg><span>Thêm</span></a>
+</nav>
+<a class="ai-fab" id="aiFab" href="#/assistant" aria-label="Mở Trợ lý AI"><svg aria-hidden="true"><use href="#i-ai"></use></svg><span>Hỏi AI</span></a>
+
+<footer class="app-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#/overview">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M10 43 25 21l9 12 7-9 14 19H10Z" fill="#fff" opacity=".95"/><path d="M7 49c7-4.5 11-4.5 18 0s11 4.5 18 0 9-4.5 14-1.5" stroke="#f2b855" stroke-width="4.5" stroke-linecap="round"/><circle cx="46" cy="17" r="5" fill="#f2b855"/></svg></span>
+        <span class="brand-text"><span class="brand-name">Anh Sơn <b>SafeMap</b></span><span class="brand-tag">Cảnh báo ngập lụt &amp; sạt lở đất</span></span>
+      </a>
+      <p>Bản đồ số cảnh báo ngập lụt và sạt lở đất tại Anh Sơn, Nghệ An. Kết hợp dữ liệu mưa dự báo, địa hình và báo cáo cộng đồng theo một quy trình minh bạch.</p>
+      <p class="foot-disclaimer">Không thay thế cảnh báo chính thức của cơ quan chức năng. Khi có thiên tai, hãy tuân theo chỉ đạo của chính quyền địa phương.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Khu vực</h4>
+      <a href="#/overview">Bảng tin</a>
+      <a href="#/map">Bản đồ tình huống</a>
+      <a href="#/forecast">Dự báo &amp; rủi ro</a>
+      <a href="#/community">Cộng đồng</a>
+      <a href="#/report">Gửi báo cáo</a>
+      <a href="#/reports">Danh sách báo cáo</a>
+      <a href="#/admin" id="footAdminLink" hidden>Quản trị &amp; dữ liệu</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tài liệu</h4>
+      <a href="#/method">Phương pháp &amp; công thức</a>
+      <a href="#/guide">Hướng dẫn sử dụng</a>
+      <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy.com</a>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Nguồn dữ liệu</h4>
+      <span class="foot-line"><svg aria-hidden="true"><use href="#i-wind"></use></svg>Windy embed — bản đồ thời tiết</span>
+      <span class="foot-line"><svg aria-hidden="true"><use href="#i-rain"></use></svg>Open-Meteo — dự báo mưa</span>
+      <span class="foot-line"><svg aria-hidden="true"><use href="#i-map"></use></svg>Leaflet + OSM/OpenTopoMap</span>
+      <span class="foot-line"><svg aria-hidden="true"><use href="#i-database"></use></svg>Đồng bộ thời gian thực</span>
+      <span class="foot-line"><svg aria-hidden="true"><use href="#i-shield"></use></svg>Báo cáo có kiểm duyệt</span>
+      <button class="btn btn-ghost btn-xs footer-print" id="printBtn2" type="button"><svg aria-hidden="true"><use href="#i-print"></use></svg>In trang hiện tại</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="footYear">2026</span> Anh Sơn SafeMap · Sản phẩm dự thi KHKT</span>
+    <span>Phiên bản <span id="footUpdated">—</span></span>
+    <button class="to-top" type="button" id="toTop" aria-label="Về đầu trang" title="Về đầu trang"><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></button>
+  </div>
+</footer>
+
+<dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+  <div class="dialog-head">
+    <div><h3 id="confirmTitle">Xác nhận</h3><p id="confirmText">Bạn có chắc chắn?</p></div>
+    <button class="dialog-close" type="button" data-close aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </div>
+  <div class="dialog-foot">
+    <button class="btn btn-ghost btn-sm" type="button" id="confirmCancel">Hủy</button>
+    <button class="btn btn-danger btn-sm" type="button" id="confirmOk">Xác nhận</button>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="rejectDialog" aria-labelledby="rejectTitle">
+  <div class="dialog-head">
+    <div><h3 id="rejectTitle">Từ chối báo cáo</h3><p>Lý do sẽ được lưu trong nhật ký kiểm toán và hiển thị cho người quản trị.</p></div>
+    <button class="dialog-close" type="button" data-close aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </div>
+  <form id="rejectForm">
+    <div class="dialog-body">
+      <div class="field">
+        <label for="rejectReason">Lý do từ chối</label>
+        <textarea id="rejectReason" maxlength="240" rows="3" placeholder="Ví dụ: trùng báo cáo đã gửi, vị trí không khớp mô tả, ảnh không rõ…"></textarea>
+      </div>
+      <div class="reject-quick" aria-label="Lý do gợi ý">
+        <button type="button" data-reason="Thông tin trùng lặp với báo cáo đã có.">Trùng lặp</button>
+        <button type="button" data-reason="Vị trí hoặc mô tả không đủ rõ để kiểm chứng.">Thiếu căn cứ</button>
+        <button type="button" data-reason="Ảnh hiện trường không hợp lệ hoặc không khớp nội dung.">Ảnh không hợp lệ</button>
+      </div>
+      <p class="form-msg" id="rejectMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost btn-sm" type="button" data-close>Hủy</button>
+      <button class="btn btn-danger btn-sm" type="submit">Từ chối báo cáo</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog dialog-photo" id="photoDialog" aria-labelledby="photoDialogTitle">
+  <div class="dialog-head">
+    <div><h3 id="photoDialogTitle">Ảnh hiện trường</h3><p id="photoDialogMeta">Ảnh do người gửi báo cáo cung cấp.</p></div>
+    <button class="dialog-close" type="button" data-close aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </div>
+  <div class="dialog-body"><img id="photoDialogImg" alt="Ảnh hiện trường phóng to"></div>
+</dialog>
+
+<div class="toast-stack" id="toastStack" role="status" aria-live="polite" aria-atomic="false"></div>
+
+
+<script type="module" src="/src/main.ts"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      var dbChip = document.getElementById('dbChipText');
+      if (dbChip && dbChip.textContent === 'Đang kết nối…' && window.location.protocol === 'file:') {
+        alert('Anh Sơn SafeMap v4 sử dụng Vite + TypeScript. Hãy chạy lệnh "npm run dev" trong terminal và mở http://localhost:5173 thay vì mở trực tiếp tệp index.html.');
+      }
+    }, 1500);
+  });
+</script>
+</body>
+</html>

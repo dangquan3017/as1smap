@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Rủi ro thiên tai – Anh Sơn</string>
+    <string name="widget_title">Anh Sơn SafeMap</string>
+    <string name="widget_description">Chỉ số rủi ro R, mưa 24 giờ tới, ngập và sạt lở; nút gửi báo cáo, mở bản đồ, gọi 112</string>
+    <string name="widget_loading">ĐANG TẢI…</string>
+    <string name="widget_refresh">Làm mới</string>
+</resources>
